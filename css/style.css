@@ -1,26 +1,27 @@
 /* ==========================================================================
    Arsyad Grant Saputro — Personal Portfolio
-   Flat French Navy (#1d2c49) + Ivory Light Mode (#f4efe6) + Vermilion Restraint (#fb5724)
-   No blur, no grain, no grid, no radial body gradients
+   Obsidian Black & Champagne Gold (Dark) · Gallery Alabaster & Sumi-Ink (Light)
+   Editorial Fraunces Typography · Full-Bleed WebGL Fluid Ink Hero · Zero Blur
    ========================================================================== */
 
 /* ---------- 1. Design Tokens ---------- */
 :root {
-  --bg: #1d2c49;
-  --bg-surface: #17243d;
-  --bg-surface-hover: #223354;
-  --bg-inset: #131f35;
+  --bg: #0c0c0e;
+  --bg-surface: #141417;
+  --bg-surface-hover: #1b1b20;
+  --bg-inset: #101013;
 
-  --fg: #ffffff;
-  --fg-soft: #e6dfd5;
-  --muted: #b0bed8;
-  --faint: #7f93b8;
+  --fg: #f3f2ee;
+  --fg-soft: #d5d2ca;
+  --muted: #9a978f;
+  --faint: #67655f;
 
-  --line: rgba(255, 255, 255, 0.14);
-  --line-strong: rgba(255, 255, 255, 0.28);
+  --line: rgba(243, 242, 238, 0.13);
+  --line-strong: rgba(243, 242, 238, 0.26);
 
-  --orange: #fb5724;
-  --orange-text: #ffffff;
+  --accent: #d4af63;
+  --orange: var(--accent);
+  --orange-text: #0c0c0e;
   --emerald: #34d399;
 
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
@@ -41,20 +42,21 @@
 }
 
 html[data-theme="light"] {
-  --bg: #f4efe6;
-  --bg-surface: #faf7f2;
-  --bg-surface-hover: #efe8dc;
-  --bg-inset: #ebe4d7;
+  --bg: #ecebe7;
+  --bg-surface: #f5f4f0;
+  --bg-surface-hover: #e3e1da;
+  --bg-inset: #e5e3dc;
 
-  --fg: #1d2c49;
-  --fg-soft: #2b3e63;
-  --muted: #4e6082;
-  --faint: #6c7d9e;
+  --fg: #111113;
+  --fg-soft: #2a2a2d;
+  --muted: #5a5955;
+  --faint: #7d7c76;
 
-  --line: rgba(29, 44, 73, 0.14);
-  --line-strong: rgba(29, 44, 73, 0.28);
+  --line: rgba(17, 17, 19, 0.14);
+  --line-strong: rgba(17, 17, 19, 0.28);
 
-  --orange: #fb5724;
+  --accent: #9e7b2f;
+  --orange: var(--accent);
   --orange-text: #ffffff;
 }
 
@@ -89,23 +91,78 @@ html.theme-transitioning *::after {
   animation: none;
   mix-blend-mode: normal;
 }
-/* Vandana-style rolling characters on hover */
+/* Vandana-style rolling characters on hover (links & buttons) */
 .roll {
   display: inline-flex;
   overflow: hidden;
-  line-height: 1.2;
+  line-height: 1.22;
   vertical-align: bottom;
 }
 .roll .ch {
   display: inline-block;
   white-space: pre;
-  text-shadow: 0 1.2em 0 currentColor;
+  text-shadow: 0 1.22em 0 currentColor;
   transition: transform 480ms cubic-bezier(0.7, 0, 0.2, 1);
   transition-delay: calc(var(--i, 0) * 16ms);
 }
 a:hover .roll .ch,
-a:focus-visible .roll .ch {
-  transform: translateY(-1.2em);
+a:focus-visible .roll .ch,
+button:hover .roll .ch,
+button:focus-visible .roll .ch {
+  transform: translateY(-1.22em);
+}
+
+/* Interactive editorial word hover (Hero, Manifesto & Section Headings) */
+.word-h {
+  display: inline-block;
+  transition: transform 320ms var(--ease-out), color 240ms var(--ease-out), opacity 240ms var(--ease-out);
+  will-change: transform;
+}
+.word-h:hover {
+  transform: translateY(-3px);
+  color: var(--orange);
+}
+.hero__title em .word-h:hover {
+  color: var(--fg);
+}
+.manifesto__text .word-h:hover {
+  color: #9e7b2f;
+}
+html[data-theme="light"] .manifesto__text .word-h:hover {
+  color: #d4af63;
+}
+
+/* Subtle tactile ink cursor halo (desktop pointer only) */
+.ink-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1.5px solid #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  mix-blend-mode: difference;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+  transition: width 260ms var(--ease-out), height 260ms var(--ease-out), opacity 240ms var(--ease-out), background-color 240ms var(--ease-out);
+}
+.ink-cursor.is-visible { opacity: 0.9; }
+.ink-cursor.is-hover-ui {
+  width: 34px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.ink-cursor.is-hover-text {
+  width: 48px;
+  height: 48px;
+  background: rgba(212, 175, 99, 0.14);
+}
+html.reduce-motion .ink-cursor { display: none !important; }
+@media (hover: none), (pointer: coarse) {
+  .ink-cursor { display: none !important; }
 }
 body.is-locked { overflow: hidden; }
 img { display: block; max-width: 100%; }
@@ -123,7 +180,6 @@ ul, ol { list-style: none; }
 .scroll-progress span {
   display: block; height: 100%; width: 100%;
   background: var(--orange); transform-origin: 0 50%; transform: scaleX(0);
-  transition: transform 90ms linear;
   will-change: transform;
 }
 
@@ -466,17 +522,17 @@ html[data-theme="light"] .hero-portrait img {
 }
 .hero-portrait__links a:hover { color: var(--orange); background-size: 100% 1px; }
 
-/* ---------- 8. Manifesto Band (Full-Bleed Vermilion) ---------- */
+/* ---------- 8. Manifesto Band (Monochrome Gallery Inversion + Gold Accent) ---------- */
 .manifesto {
-  padding: clamp(68px, 7.5vw, 120px) 0;
-  background: var(--orange);
-  color: #1d2c49;
+  padding: clamp(72px, 8vw, 128px) 0;
+  background: #e9e6de;
+  color: #0c0c0e;
   border-bottom: 0;
 }
 .manifesto .section-badge {
-  border-color: rgba(29, 44, 73, 0.35);
-  background: rgba(29, 44, 73, 0.08);
-  color: #1d2c49;
+  border-color: rgba(12, 12, 14, 0.28);
+  background: rgba(12, 12, 14, 0.06);
+  color: #0c0c0e;
 }
 .manifesto__text {
   font-family: var(--font-display);
@@ -485,7 +541,19 @@ html[data-theme="light"] .hero-portrait img {
   letter-spacing: -0.02em;
   font-weight: 600;
   max-width: min(94%, 1240px);
-  color: #1d2c49;
+  color: #0c0c0e;
+}
+html[data-theme="light"] .manifesto {
+  background: #0c0c0e;
+  color: #f3f2ee;
+}
+html[data-theme="light"] .manifesto .section-badge {
+  border-color: rgba(243, 242, 238, 0.28);
+  background: rgba(243, 242, 238, 0.08);
+  color: #d4af63;
+}
+html[data-theme="light"] .manifesto__text {
+  color: #f3f2ee;
 }
 
 /* ---------- 9. Cards (1px Thin Border, Zero Blur) ---------- */
@@ -509,11 +577,11 @@ html[data-theme="light"] .hero-portrait img {
 .stack__card::before {
   content: "";
   position: absolute; inset: 0; border-radius: inherit;
-  background: radial-gradient(560px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.07), transparent 65%);
+  background: radial-gradient(560px circle at var(--mx) var(--my), rgba(212, 175, 99, 0.09), transparent 65%);
   opacity: 0; transition: opacity 0.25s var(--ease); pointer-events: none; z-index: 0;
 }
 html[data-theme="light"] .stack__card::before {
-  background: radial-gradient(560px circle at var(--mx) var(--my), rgba(29, 44, 73, 0.055), transparent 65%);
+  background: radial-gradient(560px circle at var(--mx) var(--my), rgba(17, 17, 19, 0.055), transparent 65%);
 }
 .stack__card:hover::before { opacity: 1; }
 .stack__card > * { position: relative; z-index: 1; }
@@ -953,7 +1021,7 @@ button.ledger-row:hover { border-color: var(--line-strong); background: var(--bg
 }
 .modal.is-open { visibility: visible; }
 .modal__backdrop {
-  position: absolute; inset: 0; background: rgba(12, 19, 34, 0.85);
+  position: absolute; inset: 0; background: rgba(8, 8, 10, 0.86);
   opacity: 0; transition: opacity 280ms var(--ease-out);
 }
 .modal.is-open .modal__backdrop { opacity: 1; }
@@ -1043,8 +1111,8 @@ button.ledger-row:hover { border-color: var(--line-strong); background: var(--bg
 
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 620ms var(--ease-out) var(--reveal-delay, 0ms), transform 620ms var(--ease-out) var(--reveal-delay, 0ms);
+  transform: translateY(26px);
+  transition: opacity 760ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms), transform 760ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
 .reveal.is-in { opacity: 1; transform: none; will-change: auto; }

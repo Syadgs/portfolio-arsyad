@@ -97,14 +97,15 @@
         const nextCard = stackCards[i + 1];
         if (nextCard) {
           gsap.to(card, {
-            scale: 0.965,
-            opacity: 0.88,
+            scale: 0.955,
+            y: -10,
+            opacity: 0.84,
             ease: "none",
             scrollTrigger: {
               trigger: nextCard,
               start: "top bottom",
               end: `top ${navH + 22 + (i + 1) * 14}px`,
-              scrub: 0.45,
+              scrub: 0.65,
             },
           });
         }

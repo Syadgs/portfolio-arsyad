@@ -271,15 +271,15 @@
       uniform float uStrength;
       void main () {
         vec3 d = texture2D(uTexture, vUv).rgb;
-        float mainDensity = clamp(d.r, 0.0, 1.4);
-        float accentDensity = clamp(d.g, 0.0, 1.2);
-        // Sculpt soft sumi-ink wisps with gentle falloff
-        float alpha = clamp((mainDensity * 0.82 + accentDensity * 0.55) * uStrength, 0.0, 0.88);
-        alpha = smoothstep(0.015, 0.95, alpha) * alpha;
-        float mixRatio = clamp(accentDensity / (mainDensity + accentDensity + 0.001), 0.0, 0.65);
+        float mainDensity = clamp(d.r, 0.0, 1.8);
+        float accentDensity = clamp(d.g, 0.0, 1.5);
+        // Sculpt bold, rich sumi-ink & champagne-gold fluid wisps
+        float raw = (mainDensity * 0.95 + accentDensity * 0.72) * uStrength;
+        float alpha = clamp(smoothstep(0.012, 0.88, raw) * 0.96, 0.0, 0.94);
+        float mixRatio = clamp(accentDensity / (mainDensity + accentDensity + 0.001), 0.0, 0.78);
         vec3 col = mix(uInkPrimary, uInkAccent, mixRatio);
-        // Subtle inner darkening/depth on dense plumes
-        col = mix(col, uInkPrimary * 0.72, clamp(mainDensity * 0.45, 0.0, 0.5));
+        // Subtle tonal depth in the heart of dense plumes
+        col = mix(col, uInkPrimary * 0.78, clamp(mainDensity * 0.35, 0.0, 0.42));
         gl_FragColor = vec4(col * alpha, alpha);
       }
     `);
@@ -421,7 +421,7 @@
       gl.uniform2f(vorticityProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
       gl.uniform1i(vorticityProg.uniforms.uVelocity, velocity.read.attach(0));
       gl.uniform1i(vorticityProg.uniforms.uCurl, curl.attach(1));
-      gl.uniform1f(vorticityProg.uniforms.curl, 24.0);
+      gl.uniform1f(vorticityProg.uniforms.curl, 30.0);
       gl.uniform1f(vorticityProg.uniforms.dt, dt);
       blit(velocity.write);
       velocity.swap();
@@ -463,15 +463,15 @@
       gl.uniform1i(advectionProg.uniforms.uVelocity, velocity.read.attach(0));
       gl.uniform1i(advectionProg.uniforms.uSource, velocity.read.attach(0));
       gl.uniform1f(advectionProg.uniforms.dt, dt);
-      gl.uniform1f(advectionProg.uniforms.dissipation, 0.32);
+      gl.uniform1f(advectionProg.uniforms.dissipation, 0.24);
       blit(velocity.write);
       velocity.swap();
 
-      // Advect dye (slow ethereal dissipation so sumi-ink wisps linger gracefully)
+      // Advect dye (lingering velvety plumes so ink stays prominent)
       gl.uniform2f(advectionProg.uniforms.texelSize, dye.texelSizeX, dye.texelSizeY);
       gl.uniform1i(advectionProg.uniforms.uVelocity, velocity.read.attach(0));
       gl.uniform1i(advectionProg.uniforms.uSource, dye.read.attach(1));
-      gl.uniform1f(advectionProg.uniforms.dissipation, 0.24);
+      gl.uniform1f(advectionProg.uniforms.dissipation, 0.13);
       blit(dye.write);
       dye.swap();
     }
@@ -488,27 +488,28 @@
       gl.useProgram(displayProg.program);
       gl.uniform1i(displayProg.uniforms.uTexture, dye.read.attach(0));
       if (light) {
-        // Rich sumi-ink navy + warm vermilion wisps over Ivory #f4efe6
-        gl.uniform3f(displayProg.uniforms.uInkPrimary, 0.09, 0.14, 0.24);
-        gl.uniform3f(displayProg.uniforms.uInkAccent, 0.72, 0.26, 0.14);
-        gl.uniform1f(displayProg.uniforms.uStrength, 0.68);
+        // Bold velvety sumi-ink black + burnished gold wisps over Alabaster #ecebe7
+        gl.uniform3f(displayProg.uniforms.uInkPrimary, 0.05, 0.05, 0.06);
+        gl.uniform3f(displayProg.uniforms.uInkAccent, 0.68, 0.50, 0.17);
+        gl.uniform1f(displayProg.uniforms.uStrength, 0.94);
       } else {
-        // Luminous mist ivory + subtle vermilion wisps over Navy #1d2c49
-        gl.uniform3f(displayProg.uniforms.uInkPrimary, 0.82, 0.86, 0.94);
-        gl.uniform3f(displayProg.uniforms.uInkAccent, 0.98, 0.34, 0.14);
-        gl.uniform1f(displayProg.uniforms.uStrength, 0.32);
+        // Luminous champagne-gold + pearl-white smoke plumes over Obsidian #0c0c0e
+        gl.uniform3f(displayProg.uniforms.uInkPrimary, 0.92, 0.90, 0.85);
+        gl.uniform3f(displayProg.uniforms.uInkAccent, 0.88, 0.71, 0.36);
+        gl.uniform1f(displayProg.uniforms.uStrength, 0.78);
       }
       blit(null);
     }
 
     function seedOpeningPlumes() {
       const strokes = [
-        { x: 0.34, y: 0.56, dx: 420, dy: 140, p: 0.75, a: 0.12, r: 0.0042 },
-        { x: 0.52, y: 0.44, dx: -360, dy: 210, p: 0.68, a: 0.22, r: 0.0038 },
-        { x: 0.64, y: 0.62, dx: 310, dy: -260, p: 0.65, a: 0.16, r: 0.0036 },
+        { x: 0.26, y: 0.56, dx: 520, dy: 160, p: 1.05, a: 0.45, r: 0.0058 },
+        { x: 0.48, y: 0.44, dx: -440, dy: 260, p: 0.95, a: 0.65, r: 0.0052 },
+        { x: 0.64, y: 0.60, dx: 390, dy: -290, p: 0.92, a: 0.52, r: 0.0050 },
+        { x: 0.38, y: 0.36, dx: 340, dy: 240, p: 0.85, a: 0.42, r: 0.0046 },
       ];
       strokes.forEach((s) => splat(s.x, s.y, s.dx, s.dy, s.p, s.a, s.r));
-      for (let i = 0; i < 14; i++) step(0.016);
+      for (let i = 0; i < 16; i++) step(0.016);
       render();
     }
 
@@ -571,11 +572,11 @@
         const grad = ctx.createRadialGradient(b.x, b.y, b.r * 0.08, b.x, b.y, b.r);
         const rgb = light
           ? b.isAccent
-            ? "190, 72, 38"
-            : "29, 44, 73"
+            ? "168, 126, 46"
+            : "17, 17, 19"
           : b.isAccent
-            ? "251, 87, 36"
-            : "225, 232, 245";
+            ? "212, 175, 99"
+            : "240, 238, 232";
         grad.addColorStop(0, `rgba(${rgb}, ${b.alpha.toFixed(3)})`);
         grad.addColorStop(1, `rgba(${rgb}, 0)`);
         ctx.fillStyle = grad;
@@ -617,20 +618,20 @@
     lastTime = now;
     ambientTimer += dt;
 
-    // Gentle calligraphic ambient drift every ~4.5s so hero ink stays alive like watercolor in water
-    if (ambientTimer > 4.5) {
+    // Gentle calligraphic ambient drift every ~3.4s so hero ink stays prominently alive
+    if (ambientTimer > 3.4) {
       ambientTimer = 0;
-      const angle = (now * 0.0005) % (Math.PI * 2);
-      const ax = 0.28 + Math.random() * 0.48;
-      const ay = 0.34 + Math.random() * 0.36;
+      const angle = (now * 0.00055) % (Math.PI * 2);
+      const ax = 0.24 + Math.random() * 0.52;
+      const ay = 0.30 + Math.random() * 0.42;
       engine.splat(
         ax,
         ay,
-        Math.cos(angle) * 260,
-        Math.sin(angle) * 200,
-        0.34,
-        Math.random() > 0.65 ? 0.14 : 0.04,
-        0.0036
+        Math.cos(angle) * 340,
+        Math.sin(angle) * 260,
+        0.58,
+        Math.random() > 0.45 ? 0.36 : 0.16,
+        0.0048
       );
     }
 
@@ -658,10 +659,10 @@
       const ny = 1.0 - (e.clientY - rect.top) / Math.max(rect.height, 1);
 
       if (lastPointer) {
-        const dx = (nx - lastPointer.x) * 6200;
-        const dy = (ny - lastPointer.y) * 6200;
-        if (Math.hypot(dx, dy) > 12) {
-          engine.splat(nx, ny, dx, dy, 0.42, 0.12, 0.0022);
+        const dx = (nx - lastPointer.x) * 7600;
+        const dy = (ny - lastPointer.y) * 7600;
+        if (Math.hypot(dx, dy) > 10) {
+          engine.splat(nx, ny, dx, dy, 0.68, 0.34, 0.0036);
         }
       }
       lastPointer = { x: nx, y: ny };
@@ -677,7 +678,7 @@
       const nx = (e.clientX - rect.left) / Math.max(rect.width, 1);
       const ny = 1.0 - (e.clientY - rect.top) / Math.max(rect.height, 1);
       const angle = Math.random() * Math.PI * 2;
-      engine.splat(nx, ny, Math.cos(angle) * 480, Math.sin(angle) * 480, 0.72, 0.28, 0.004);
+      engine.splat(nx, ny, Math.cos(angle) * 620, Math.sin(angle) * 620, 0.98, 0.56, 0.0056);
       if (isMotionDisabled()) {
         engine.step(0.016);
         engine.render();
@@ -685,6 +686,15 @@
     },
     { passive: true }
   );
+
+  document.addEventListener("hero-word-splat", (e) => {
+    if (isMotionDisabled() || !visible || !e.detail) return;
+    const rect = hero.getBoundingClientRect();
+    const nx = (e.detail.x - rect.left) / Math.max(rect.width, 1);
+    const ny = 1.0 - (e.detail.y - rect.top) / Math.max(rect.height, 1);
+    const angle = Math.random() * Math.PI * 2;
+    engine.splat(nx, ny, Math.cos(angle) * 280, Math.sin(angle) * 220, 0.52, 0.42, 0.0042);
+  });
 
   hero.addEventListener("pointerleave", () => {
     lastPointer = null;
