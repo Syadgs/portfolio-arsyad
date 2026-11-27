@@ -1,6 +1,6 @@
 /* ==========================================================================
    Arsyad Grant Saputro — Personal Portfolio
-   Clean interactions: i18n, scrollspy, modals, live clock & clipboard
+   Core UI: i18n, theme toggle, pause-motion toggle, scrollspy, modals & WIB clock
    ========================================================================== */
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
@@ -34,16 +34,85 @@
         }
       }
     });
+    syncToggleLabels();
     document.dispatchEvent(new CustomEvent("langchange", { detail: { lang } }));
   };
+
+  /* ==========================================================================
+     2. LIGHT / DARK THEME TOGGLE (Navy #1d2c49 <-> Ivory #f4efe6)
+     ========================================================================== */
+  const themeToggle = $("#themeToggle");
+  const mobileThemeBtn = $("#mobileThemeBtn");
+  const themeMeta = $("#themeMeta");
+  let currentTheme = localStorage.getItem("portfolio_theme") || "dark";
+
+  /* ==========================================================================
+     3. PAUSE / RESUME MOTION TOGGLE (Respects prefers-reduced-motion)
+     ========================================================================== */
+  const motionToggle = $("#motionToggle");
+  const mobileMotionBtn = $("#mobileMotionBtn");
+  let userPausedMotion = localStorage.getItem("portfolio_reduce_motion") === "true";
+
+  function syncToggleLabels() {
+    const dict = window.TRANSLATIONS?.[currentLang] || {};
+    const isLight = currentTheme === "light";
+    const themeText = isLight ? (dict.btnThemeDark || "Gelap") : (dict.btnThemeLight || "Terang");
+    const themeLabel = $("#themeLabel");
+    if (themeLabel) themeLabel.textContent = themeText;
+    if (themeToggle) themeToggle.setAttribute("aria-pressed", String(isLight));
+    if (mobileThemeBtn) mobileThemeBtn.textContent = themeText;
+
+    const motionText = userPausedMotion ? (dict.btnMotionPlay || "Aktifkan Animasi") : (dict.btnMotionPause || "Jeda Animasi");
+    const motionLabel = $("#motionLabel");
+    if (motionLabel) motionLabel.textContent = motionText;
+    if (motionToggle) motionToggle.setAttribute("aria-pressed", String(userPausedMotion));
+    if (mobileMotionBtn) mobileMotionBtn.textContent = motionText;
+  }
+
+  let themeTransitionTimer;
+  const applyTheme = (theme, animate = false) => {
+    if (animate && !userPausedMotion && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("theme-transitioning");
+      clearTimeout(themeTransitionTimer);
+      themeTransitionTimer = setTimeout(() => {
+        document.documentElement.classList.remove("theme-transitioning");
+      }, 300);
+    }
+    currentTheme = theme === "light" ? "light" : "dark";
+    localStorage.setItem("portfolio_theme", currentTheme);
+    if (currentTheme === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
+      if (themeMeta) themeMeta.setAttribute("content", "#f4efe6");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+      if (themeMeta) themeMeta.setAttribute("content", "#1d2c49");
+    }
+    syncToggleLabels();
+  };
+
+  const applyMotionPref = (paused) => {
+    userPausedMotion = Boolean(paused);
+    localStorage.setItem("portfolio_reduce_motion", String(userPausedMotion));
+    document.documentElement.classList.toggle("reduce-motion", userPausedMotion);
+    syncToggleLabels();
+    document.dispatchEvent(new CustomEvent("motionchange", { detail: { paused: userPausedMotion } }));
+  };
+
+  themeToggle?.addEventListener("click", () => applyTheme(currentTheme === "light" ? "dark" : "light", true));
+  mobileThemeBtn?.addEventListener("click", () => applyTheme(currentTheme === "light" ? "dark" : "light", true));
+  motionToggle?.addEventListener("click", () => applyMotionPref(!userPausedMotion));
+  mobileMotionBtn?.addEventListener("click", () => applyMotionPref(!userPausedMotion));
 
   $$(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
   });
+
+  applyTheme(currentTheme);
+  applyMotionPref(userPausedMotion);
   applyLanguage(currentLang);
 
   /* ==========================================================================
-     2. LIVE SEMARANG (WIB) CLOCKS
+     4. LIVE SEMARANG (WIB) CLOCKS
      ========================================================================== */
   const navClock = $("#navClock");
   const footerClock = $("#clock");
@@ -68,16 +137,59 @@
   setInterval(updateClocks, 15000);
 
   /* ==========================================================================
-     3. READING PROGRESS BAR & ACTIVE SECTION SCROLLSPY
+     5. READING PROGRESS BAR, NAVBAR AUTO-HIDE & ACTIVE SECTION SCROLLSPY
      ========================================================================== */
   const progressBar = $("#scrollProgressBar");
   const nav = $("#nav");
+  const mobileMenu = $("#mobileMenu");
+  const navLinksWrap = $(".nav__links");
   const navLinks = $$(".nav__link");
   const railDots = $$(".rail-dot");
   const sectionIds = ["hero", "projects", "publications", "experience", "skills", "certifications", "connect"];
   const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
 
+  let navIndicator = null;
+  let hoveredNavLink = null;
+  if (navLinksWrap) {
+    navIndicator = document.createElement("span");
+    navIndicator.className = "nav__indicator";
+    navIndicator.setAttribute("aria-hidden", "true");
+    navLinksWrap.prepend(navIndicator);
+  }
+
+  const moveNavIndicator = (targetLink) => {
+    if (!navIndicator || !navLinksWrap) return;
+    if (!targetLink || navLinksWrap.offsetParent === null) {
+      navIndicator.classList.remove("is-visible");
+      return;
+    }
+    const left = targetLink.offsetLeft;
+    const width = targetLink.offsetWidth;
+    navIndicator.style.width = `${width}px`;
+    navIndicator.style.transform = `translateX(${left}px)`;
+    navIndicator.classList.add("is-visible");
+  };
+
+  const syncNavIndicator = () => {
+    const activeLink = navLinks.find((link) => link.classList.contains("is-active"));
+    moveNavIndicator(hoveredNavLink || activeLink || null);
+  };
+
+  if (navLinksWrap) {
+    navLinks.forEach((link) => {
+      link.addEventListener("mouseenter", () => {
+        hoveredNavLink = link;
+        moveNavIndicator(link);
+      });
+    });
+    navLinksWrap.addEventListener("mouseleave", () => {
+      hoveredNavLink = null;
+      syncNavIndicator();
+    });
+  }
+
   let scrollTicking = false;
+  let lastY = window.scrollY;
   const updateOnScroll = () => {
     scrollTicking = false;
     const y = window.scrollY;
@@ -86,6 +198,12 @@
 
     if (progressBar) progressBar.style.transform = `scaleX(${pct})`;
     nav?.classList.toggle("is-scrolled", y > 20);
+
+    if (nav && !(mobileMenu && mobileMenu.classList.contains("is-open"))) {
+      if (y > lastY && y > 220) nav.classList.add("nav--hidden");
+      else if (y < lastY || y <= 220) nav.classList.remove("nav--hidden");
+    }
+    lastY = y;
 
     const probe = window.innerHeight * 0.35;
     let activeId = "hero";
@@ -99,6 +217,7 @@
     railDots.forEach((dot) => {
       dot.classList.toggle("is-active", dot.dataset.section === activeId);
     });
+    syncNavIndicator();
   };
 
   window.addEventListener(
@@ -112,27 +231,16 @@
     { passive: true }
   );
   window.addEventListener("resize", updateOnScroll, { passive: true });
+  document.addEventListener("langchange", () => requestAnimationFrame(syncNavIndicator));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => requestAnimationFrame(syncNavIndicator));
+  }
   updateOnScroll();
 
   /* ==========================================================================
-     4. BACKGROUND VIDEO PLAYBACK GUARANTEE
-     ========================================================================== */
-  const bgVideo = $("#bgVideo");
-  if (bgVideo) {
-    bgVideo.muted = true;
-    bgVideo.playsInline = true;
-    const tryPlayVideo = () => {
-      if (bgVideo.paused) bgVideo.play().catch(() => {});
-    };
-    tryPlayVideo();
-    window.addEventListener("pointerdown", tryPlayVideo, { once: true, passive: true });
-  }
-
-  /* ==========================================================================
-     5. MOBILE MENU
+     6. MOBILE MENU
      ========================================================================== */
   const toggle = $("#navToggle");
-  const mobileMenu = $("#mobileMenu");
   const setMobileMenu = (open) => {
     if (!toggle || !mobileMenu) return;
     toggle.setAttribute("aria-expanded", String(open));
@@ -145,32 +253,20 @@
   }
 
   /* ==========================================================================
-     6. REVEAL ON SCROLL
+     7. SINGLE FADE-UP REVEAL ON SCROLL
      ========================================================================== */
   const revealer = new IntersectionObserver(
     (entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("is-in");
-          revealer.unobserve(e.target);
-        }
+      const visible = entries.filter((e) => e.isIntersecting);
+      visible.forEach((e, idx) => {
+        e.target.style.setProperty("--reveal-delay", `${Math.min(idx * 55, 220)}ms`);
+        e.target.classList.add("is-in");
+        revealer.unobserve(e.target);
       });
     },
-    { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+    { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
   );
   $$(".reveal").forEach((el) => revealer.observe(el));
-
-  /* ==========================================================================
-     7. MARQUEE DUPLICATION
-     ========================================================================== */
-  const track = $("#marqueeTrack");
-  if (track) {
-    [...track.children].forEach((item) => {
-      const clone = item.cloneNode(true);
-      clone.setAttribute("aria-hidden", "true");
-      track.appendChild(clone);
-    });
-  }
 
   /* ==========================================================================
      8. COPY EMAIL & TOAST NOTIFICATION
@@ -227,7 +323,6 @@
   $$("[data-open-resume]").forEach((b) => b.addEventListener("click", openModal));
   $$("[data-close-resume]").forEach((b) => b.addEventListener("click", closeModal));
 
-  // Switch between PDF Preview and Structured Text Summary tabs
   const resumeTabs = $$("[data-resume-tab]");
   const panePdf = $("#resumePanePdf");
   const paneSummary = $("#resumePaneSummary");

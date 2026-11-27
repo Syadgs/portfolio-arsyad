@@ -12,20 +12,34 @@ const TRANSLATIONS = {
     navCerts: "Sertifikasi",
     navContact: "Kontak",
     navCv: "CV Terbaru",
+    btnThemeLight: "Terang",
+    btnThemeDark: "Gelap",
+    btnMotionPause: "Jeda Animasi",
+    btnMotionPlay: "Aktifkan Animasi",
 
     // Hero
-    heroAvailable: "Siap Bekerja · Semarang, Jawa Tengah",
-    heroHonors: "Cum Laude · IPK 3.55",
-    heroRole: "Lulusan Informatika · Data, Software &amp; Web Developer",
-    heroBio: "Lulusan S1 Informatika Universitas Diponegoro (Cum Laude, IPK 3.55) dengan fondasi kuat pada analisis data, pengembangan perangkat lunak &amp; web, serta manajemen basis data. Berpengalaman membangun dashboard monitoring IoT real-time, sistem reservasi klinik, platform ERP, hingga basis data spasial terstruktur di proyek riset, kesehatan, dan sektor publik.",
+    heroNow: "Sekarang: terbuka untuk peran Data Analyst, Software/Web Developer, Business/System Analyst, atau QA di Semarang &amp; Jakarta.",
+    heroPitchPre: "Arsyad Grant Saputro — membangun",
+    heroPitchEm: "sistem web &amp; analitik data",
+    heroPitchPost: "untuk riset, kesehatan, dan layanan publik.",
+    heroAvailable: "Semarang, Jawa Tengah · Siap Bekerja",
+    heroProof: "Dipresentasikan di iCoMB 2026 Malaysia · Diliput JatengDaily &amp; Kompasiana · Dipakai warga RW 08 Sambiroto · Cum Laude UNDIP (IPK 3.55)",
     btnProjects: "Lihat Proyek",
     btnResume: "Lihat CV Terbaru",
-    btnContact: "Hubungi Saya",
-    profileSub: "Data &amp; Full-Stack Engineer",
+    projLinkRepo: "Lihat GitHub ↗",
 
     // About / Manifesto
     aboutBadge: "Tentang",
     aboutText: "Saya membangun perangkat lunak yang menjembatani data dan orang yang memakainya — dari sensor kualitas air di keramba, buku kas warga RW, sampai alur ERP perusahaan. Fokus saya sederhana: memahami kebutuhan dengan benar, merapikan datanya, lalu memastikan sistemnya benar-benar dipakai.",
+    trayBadge: "Studio Interaktif",
+    trayHint: "Klik untuk teteskan · Geser kursor untuk mengaduk arus",
+    trayDrop: "Teteskan",
+    trayStir: "Aduk",
+    trayReset: "Reset",
+    previewTabShot: "Tampilan Asli",
+    previewTabSim: "Simulator Interaktif",
+    previewZoomHint: "Klik gambar untuk perbesar ↗",
+    erpTriggerBtn: "Jalankan Alur ↻",
 
     // Stats
     statProjects: "Proyek utama",
@@ -224,6 +238,7 @@ const TRANSLATIONS = {
     certIssued: "DITERBITKAN",
     certZoom: "Lihat Sertifikat",
     btnDownloadCert: "Unduh Gambar",
+    certViewScan: "Lihat Scan ↗",
     secAllCerts: "Daftar Lengkap 11 Sertifikasi (CV Terbaru)",
 
     // Connect
@@ -264,20 +279,34 @@ const TRANSLATIONS = {
     navCerts: "Certifications",
     navContact: "Contact",
     navCv: "Latest CV",
+    btnThemeLight: "Light",
+    btnThemeDark: "Dark",
+    btnMotionPause: "Pause Motion",
+    btnMotionPlay: "Play Motion",
 
     // Hero
-    heroAvailable: "Available for Work · Semarang, Central Java",
-    heroHonors: "Cum Laude · GPA 3.55",
-    heroRole: "Informatics Graduate · Data, Software &amp; Web Developer",
-    heroBio: "Informatics graduate from Diponegoro University (Cum Laude, GPA 3.55) with a strong foundation in data analysis, software and web development, and database management. Proven experience building real-time IoT monitoring dashboards, web-based appointment systems, ERP workflows, and structured spatial datasets across research, healthcare, and public-sector projects.",
+    heroNow: "Now: open to Data Analyst, Software/Web Developer, Business/System Analyst, or QA roles in Semarang &amp; Jakarta.",
+    heroPitchPre: "Arsyad Grant Saputro — building",
+    heroPitchEm: "web systems &amp; data analytics",
+    heroPitchPost: "for research, healthcare, and public services.",
+    heroAvailable: "Semarang, Central Java · Available for Work",
+    heroProof: "Presented at iCoMB 2026 Malaysia · Featured on JatengDaily &amp; Kompasiana · Used by RW 08 Sambiroto residents · Cum Laude UNDIP (GPA 3.55)",
     btnProjects: "View Projects",
     btnResume: "View Latest CV",
-    btnContact: "Contact Me",
-    profileSub: "Data &amp; Full-Stack Engineer",
+    projLinkRepo: "View GitHub ↗",
 
     // About / Manifesto
     aboutBadge: "About",
     aboutText: "I build software that bridges data and the people who use it — from water-quality sensors in fish cages and neighborhood cash ledgers to company ERP workflows. My focus is simple: understand the need properly, get the data clean, and make sure the system actually gets used.",
+    trayBadge: "Interactive Tray",
+    trayHint: "Tap to drop · Drag cursor to stir",
+    trayDrop: "Drop",
+    trayStir: "Stir",
+    trayReset: "Clear",
+    previewTabShot: "Screenshots",
+    previewTabSim: "Live Simulator",
+    previewZoomHint: "Click image to expand ↗",
+    erpTriggerBtn: "Advance Workflow ↻",
 
     // Stats
     statProjects: "Featured projects",
@@ -476,6 +505,7 @@ const TRANSLATIONS = {
     certIssued: "ISSUED",
     certZoom: "View Certificate",
     btnDownloadCert: "Download Image",
+    certViewScan: "View Scan ↗",
     secAllCerts: "Complete 11-Certification Registry (Latest CV)",
 
     // Connect
