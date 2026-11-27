@@ -34,6 +34,7 @@
         }
       }
     });
+    document.dispatchEvent(new CustomEvent("langchange", { detail: { lang } }));
   };
 
   $$(".lang-btn").forEach((btn) => {

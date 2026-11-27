@@ -23,6 +23,10 @@ const TRANSLATIONS = {
     btnContact: "Hubungi Saya",
     profileSub: "Data &amp; Full-Stack Engineer",
 
+    // About / Manifesto
+    aboutBadge: "Tentang",
+    aboutText: "Saya membangun perangkat lunak yang menjembatani data dan orang yang memakainya — dari sensor kualitas air di keramba, buku kas warga RW, sampai alur ERP perusahaan. Fokus saya sederhana: memahami kebutuhan dengan benar, merapikan datanya, lalu memastikan sistemnya benar-benar dipakai.",
+
     // Stats
     statProjects: "Proyek utama",
     statExp: "Pengalaman kerja &amp; org.",
@@ -270,6 +274,10 @@ const TRANSLATIONS = {
     btnResume: "View Latest CV",
     btnContact: "Contact Me",
     profileSub: "Data &amp; Full-Stack Engineer",
+
+    // About / Manifesto
+    aboutBadge: "About",
+    aboutText: "I build software that bridges data and the people who use it — from water-quality sensors in fish cages and neighborhood cash ledgers to company ERP workflows. My focus is simple: understand the need properly, get the data clean, and make sure the system actually gets used.",
 
     // Stats
     statProjects: "Featured projects",

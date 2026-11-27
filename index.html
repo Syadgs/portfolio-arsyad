@@ -6,7 +6,7 @@
   <title>Arsyad Grant Saputro — Informatics Graduate · Data, Software &amp; Web Developer</title>
   <meta name="description" content="Portofolio Arsyad Grant Saputro, S.Kom. Informatika Universitas Diponegoro (Cum Laude, IPK 3.55). Berpengalaman dalam analisis data, pengembangan web full-stack, sistem ERP, dan basis data spasial." />
   <meta name="author" content="Arsyad Grant Saputro" />
-  <meta name="theme-color" content="#09090b" />
+  <meta name="theme-color" content="#07080d" />
   <link rel="canonical" href="https://arsyadgs.site/" />
 
   <meta property="og:type" content="profile" />
@@ -26,10 +26,10 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=202611" />
+  <link rel="stylesheet" href="css/style.css?v=202611c" />
 
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
@@ -69,6 +69,8 @@
     <div class="hero-video-overlay"></div>
   </div>
   <div class="subtle-grid-bg" aria-hidden="true"></div>
+  <div class="ambient-aurora" aria-hidden="true"><span></span><span></span></div>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
 
   <!-- Reading Progress Bar -->
   <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
@@ -96,6 +98,7 @@
       </div>
 
       <nav class="nav__links" aria-label="Navigasi Utama">
+        <span class="nav__hover-pill" aria-hidden="true"></span>
         <a href="#projects" class="nav__link" data-i18n="navProjects">Proyek</a>
         <a href="#publications" class="nav__link" data-i18n="navPubs">Publikasi</a>
         <a href="#experience" class="nav__link" data-i18n="navExperience">Pengalaman</a>
@@ -123,7 +126,7 @@
   </header>
 
   <!-- Mobile Drawer Menu -->
-  <div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu" id="mobileMenu" data-lenis-prevent>
     <a href="#projects"><small>01</small><span data-i18n="navProjects">Proyek</span></a>
     <a href="#publications"><small>02</small><span data-i18n="navPubs">Publikasi</span></a>
     <a href="#experience"><small>03</small><span data-i18n="navExperience">Pengalaman</span></a>
@@ -147,7 +150,7 @@
               <span class="honors-pill" data-i18n="heroHonors">Cum Laude · IPK 3.55</span>
             </div>
 
-            <h1 class="hero__title reveal" id="hero-title" style="--d:.08s">
+            <h1 class="hero__title" id="hero-title" data-split="lines">
               Arsyad Grant <span class="title-accent">Saputro</span>
             </h1>
 
@@ -160,12 +163,12 @@
             </p>
 
             <div class="hero__cta reveal" style="--d:.20s">
-              <a href="#projects" class="btn btn--primary" id="cta-projects">
+              <a href="#projects" class="btn btn--primary magnetic" id="cta-projects">
                 <span data-i18n="btnProjects">Lihat Proyek</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
               </a>
 
-              <button type="button" class="btn btn--ghost" id="cta-resume" data-open-resume>
+              <button type="button" class="btn btn--ghost magnetic" id="cta-resume" data-open-resume>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
                 <span data-i18n="btnResume">Lihat CV Terbaru</span>
               </button>
@@ -212,19 +215,19 @@
         <!-- Key Numbers -->
         <div class="stats reveal" style="--d:.24s">
           <div class="stat">
-            <div class="stat__num">5</div>
+            <div class="stat__num" data-count="5">5</div>
             <div class="stat__label" data-i18n="statProjects">Proyek utama</div>
           </div>
           <div class="stat">
-            <div class="stat__num">4</div>
+            <div class="stat__num" data-count="4">4</div>
             <div class="stat__label" data-i18n="statExp">Pengalaman kerja &amp; org.</div>
           </div>
           <div class="stat">
-            <div class="stat__num">11</div>
+            <div class="stat__num" data-count="11">11</div>
             <div class="stat__label" data-i18n="statCerts">Sertifikasi resmi</div>
           </div>
           <div class="stat">
-            <div class="stat__num">20<sup>+</sup></div>
+            <div class="stat__num" data-count="20">20<sup>+</sup></div>
             <div class="stat__label" data-i18n="statTech">Tools &amp; teknologi</div>
           </div>
         </div>
@@ -251,12 +254,21 @@
       </div>
     </section>
 
+    <!-- ============ ABOUT / MANIFESTO ============ -->
+    <section class="section manifesto" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <span class="section-badge" data-i18n="aboutBadge">Tentang</span>
+        <h2 class="visually-hidden" id="about-title" data-i18n="aboutBadge">Tentang</h2>
+        <p class="manifesto__text" data-i18n="aboutText" data-scrub-words>Saya membangun perangkat lunak yang menjembatani data dan orang yang memakainya — dari sensor kualitas air di keramba, buku kas warga RW, sampai alur ERP perusahaan. Fokus saya sederhana: memahami kebutuhan dengan benar, merapikan datanya, lalu memastikan sistemnya benar-benar dipakai.</p>
+      </div>
+    </section>
+
     <!-- ============ 01 · FEATURED PROJECTS ============ -->
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container">
         <header class="sec-head reveal">
           <span class="section-badge" data-i18n="secProjectsBadge">01 · Karya Terpilih</span>
-          <h2 class="sec-title" id="projects-title">
+          <h2 class="sec-title" id="projects-title" data-split="lines">
             <span data-i18n="secProjectsTitlePre">Proyek</span>
             <em data-i18n="secProjectsTitleEm">Utama</em>
           </h2>
@@ -265,8 +277,9 @@
           </p>
         </header>
 
+        <div class="stack">
         <!-- Project 1: AquaLife -->
-        <article class="project-card reveal" id="project-aqualife">
+        <article class="project-card stack__card" id="project-aqualife">
           <div class="project-card__top">
             <span class="project-card__index">01 / AQUALIFE</span>
             <div class="project-card__tags">
@@ -319,7 +332,7 @@
         </article>
 
         <!-- Project 2: RWPay -->
-        <article class="project-card reveal" id="project-rwpay">
+        <article class="project-card stack__card" id="project-rwpay">
           <div class="project-card__top">
             <span class="project-card__index">02 / RWPAY</span>
             <div class="project-card__tags">
@@ -371,7 +384,7 @@
         </article>
 
         <!-- Project 3: ESSMS_SE -->
-        <article class="project-card reveal" id="project-essms">
+        <article class="project-card stack__card" id="project-essms">
           <div class="project-card__top">
             <span class="project-card__index">03 / ESSMS_SE</span>
             <div class="project-card__tags">
@@ -422,11 +435,15 @@
           </div>
         </article>
 
-        <!-- Other CV & Field Projects -->
-        <div class="subhead reveal" data-i18n="secSupporting">Proyek Lainnya &amp; Implementasi Lapangan</div>
+        </div>
 
-        <div class="mini-grid">
-          <article class="mini-card reveal" id="project-homecare-kalisari">
+        <!-- Other CV & Field Projects -->
+        <div class="hscroll" id="otherProjects">
+          <div class="hscroll__inner">
+            <div class="subhead" data-i18n="secSupporting">Proyek Lainnya &amp; Implementasi Lapangan</div>
+
+            <div class="mini-grid hscroll__track">
+              <article class="mini-card" id="project-homecare-kalisari">
             <div class="mini-card__body">
               <div class="mini-card__head">
                 <span class="badge badge--accent">04 · Healthcare</span>
@@ -442,7 +459,7 @@
             </div>
           </article>
 
-          <article class="mini-card reveal" style="--d:.06s" id="project-portfolio-web">
+          <article class="mini-card" id="project-portfolio-web">
             <div class="mini-card__body">
               <div class="mini-card__head">
                 <span class="badge badge--subtle">05 · Static Web</span>
@@ -457,7 +474,7 @@
             </div>
           </article>
 
-          <article class="mini-card reveal" style="--d:.12s" id="project-iot-dashboard">
+          <article class="mini-card" id="project-iot-dashboard">
             <div class="mini-card__body">
               <div class="mini-card__head">
                 <span class="badge badge--subtle">Research · IoT</span>
@@ -472,7 +489,7 @@
             </div>
           </article>
 
-          <article class="mini-card reveal" style="--d:.18s" id="project-jepara">
+          <article class="mini-card" id="project-jepara">
             <div class="mini-card__body">
               <div class="mini-card__head">
                 <span class="badge badge--subtle">GIS · Public Sector</span>
@@ -486,6 +503,9 @@
               </div>
             </div>
           </article>
+            </div>
+            <div class="hscroll__progress" aria-hidden="true"><span></span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -495,7 +515,7 @@
       <div class="container">
         <header class="sec-head reveal">
           <span class="section-badge" data-i18n="secPubsBadge">02 · Publikasi &amp; Liputan</span>
-          <h2 class="sec-title" id="publications-title">
+          <h2 class="sec-title" id="publications-title" data-split="lines">
             <span data-i18n="secPubsTitlePre">Publikasi &amp;</span>
             <em data-i18n="secPubsTitleEm">Pencapaian</em>
           </h2>
@@ -627,21 +647,27 @@
     <!-- ============ 03 · EXPERIENCE & EDUCATION ============ -->
     <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="container">
-        <header class="sec-head reveal">
-          <span class="section-badge" data-i18n="secExpBadge">03 · Pengalaman &amp; Pendidikan</span>
-          <h2 class="sec-title" id="experience-title">
-            <span data-i18n="secExpTitlePre">Pengalaman</span>
-            <em data-i18n="secExpTitleEm">Kerja</em>
-            <span data-i18n="secExpTitlePost">&amp; Organisasi</span>
-          </h2>
-          <p class="sec-desc" data-i18n="secExpDesc">
-            Rekam jejak di riset IoT, magang pengembangan sistem kesehatan &amp; basis data spasial, serta kepemimpinan organisasi kemahasiswaan.
-          </p>
-        </header>
+        <div class="exp-layout">
+          <aside class="exp-aside">
+            <header class="sec-head">
+              <span class="section-badge" data-i18n="secExpBadge">03 · Pengalaman &amp; Pendidikan</span>
+              <h2 class="sec-title" id="experience-title" data-split="lines">
+                <span data-i18n="secExpTitlePre">Pengalaman</span>
+                <em data-i18n="secExpTitleEm">Kerja</em>
+                <span data-i18n="secExpTitlePost">&amp; Organisasi</span>
+              </h2>
+              <p class="sec-desc" data-i18n="secExpDesc">
+                Rekam jejak di riset IoT, magang pengembangan sistem kesehatan &amp; basis data spasial, serta kepemimpinan organisasi kemahasiswaan.
+              </p>
+            </header>
+            <div class="exp-year" aria-hidden="true">2026</div>
+          </aside>
 
-        <ol class="timeline">
-          <!-- Job 0: Ce-MEBSA UNDIP -->
-          <li class="timeline-item reveal">
+          <div class="exp-main">
+            <ol class="timeline">
+              <span class="timeline__progress" aria-hidden="true"></span>
+              <!-- Job 0: Ce-MEBSA UNDIP -->
+              <li class="timeline-item reveal" data-year="2026">
             <div class="timeline-when">
               <div class="timeline-date" data-i18n="exp0Date">Jan 2026 – Sep 2026</div>
               <div class="timeline-dur" data-i18n="exp0Dur">Semarang</div>
@@ -675,7 +701,7 @@
           </li>
 
           <!-- Job 1: Klinik Pratama Kalisari Healthcare -->
-          <li class="timeline-item reveal" style="--d:.06s">
+          <li class="timeline-item reveal" style="--d:.06s" data-year="2025">
             <div class="timeline-when">
               <div class="timeline-date" data-i18n="exp1Date">Jan 2025 – Feb 2025</div>
               <div class="timeline-dur" data-i18n="exp1Dur">Jakarta Timur</div>
@@ -714,7 +740,7 @@
           </li>
 
           <!-- Job 2: Dinas Perikanan Jepara -->
-          <li class="timeline-item reveal" style="--d:.08s">
+          <li class="timeline-item reveal" style="--d:.08s" data-year="2024">
             <div class="timeline-when">
               <div class="timeline-date" data-i18n="exp2Date">Jul 2024 – Agu 2024</div>
               <div class="timeline-dur" data-i18n="exp2Dur">Jepara</div>
@@ -748,7 +774,7 @@
           </li>
 
           <!-- Job 3: HMIF UNDIP -->
-          <li class="timeline-item reveal" style="--d:.12s">
+          <li class="timeline-item reveal" style="--d:.12s" data-year="2023">
             <div class="timeline-when">
               <div class="timeline-date" data-i18n="exp3Date">Jan 2023 – Jan 2025</div>
               <div class="timeline-dur" data-i18n="exp3Dur">Semarang · 2 Tahun</div>
@@ -780,7 +806,9 @@
               </div>
             </div>
           </li>
-        </ol>
+            </ol>
+          </div>
+        </div>
 
         <!-- Education -->
         <div class="subhead reveal" data-i18n="secEducation">Pendidikan</div>
@@ -831,7 +859,7 @@
       <div class="container">
         <header class="sec-head reveal">
           <span class="section-badge" data-i18n="secSkillsBadge">04 · Keahlian</span>
-          <h2 class="sec-title" id="skills-title">
+          <h2 class="sec-title" id="skills-title" data-split="lines">
             <span data-i18n="secSkillsTitlePre">Keahlian &amp;</span>
             <em data-i18n="secSkillsTitleEm">Teknologi</em>
           </h2>
@@ -949,7 +977,7 @@
       <div class="container">
         <header class="sec-head reveal">
           <span class="section-badge" data-i18n="secCertsBadge">05 · Kredensial (11 Sertifikasi)</span>
-          <h2 class="sec-title" id="cert-title">
+          <h2 class="sec-title" id="cert-title" data-split="lines">
             <span data-i18n="secCertsTitlePre">Sertifikasi</span>
             <em data-i18n="secCertsTitleEm">Resmi</em>
           </h2>
@@ -1148,7 +1176,7 @@
         <div class="connect-wrapper reveal">
           <span class="section-badge" data-i18n="secConnectBadge">06 · Kontak</span>
 
-          <h2 class="connect__title" id="connect-title">
+          <h2 class="connect__title" id="connect-title" data-split="lines">
             <span data-i18n="secConnectTitlePre">Mari berdiskusi atau</span> <br />
             <em data-i18n="secConnectTitleEm">berkolaborasi.</em>
           </h2>
@@ -1159,7 +1187,7 @@
 
           <div class="email-box">
             <a href="mailto:arsyadgrants@gmail.com" id="email-link">arsyadgrants@gmail.com</a>
-            <button type="button" class="copy-btn" id="copyEmail" data-email="arsyadgrants@gmail.com">
+            <button type="button" class="copy-btn magnetic" id="copyEmail" data-email="arsyadgrants@gmail.com">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span data-i18n="copyEmailBtn">Salin email</span>
             </button>
@@ -1215,6 +1243,7 @@
       <!-- Footer -->
       <footer class="footer">
         <div class="container">
+          <div class="footer__mega" aria-hidden="true">Arsyad Grant</div>
           <div class="footer__inner">
             <span>© <span id="year">2026</span> Arsyad Grant Saputro · <span data-i18n="footerCrafted">Semarang, Jawa Tengah.</span></span>
             <span class="footer__clock">Semarang · <b id="clock">--:--</b> WIB</span>
@@ -1228,7 +1257,7 @@
   <!-- ============ RESUME MODAL (Updated Latest CV) ============ -->
   <div class="modal" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resume-name" aria-hidden="true">
     <div class="modal__backdrop" data-close-resume></div>
-    <div class="modal__dialog">
+    <div class="modal__dialog" data-lenis-prevent>
       <div class="modal__head">
         <span class="section-badge" style="margin-bottom:0" id="resume-name">CV Terbaru · Arsyad Grant Saputro</span>
         <div class="modal__actions">
@@ -1251,7 +1280,7 @@
       </div>
 
       <!-- Tab 1: Embedded Live PDF -->
-      <div class="resume-pane is-active" id="resumePanePdf">
+      <div class="resume-pane is-active" id="resumePanePdf" data-lenis-prevent>
         <iframe
           class="resume-pdf-frame"
           src="assets/docs/CV-Arsyad-Grant-Saputro.pdf?v=202611#view=FitH"
@@ -1261,7 +1290,7 @@
       </div>
 
       <!-- Tab 2: Structured Interactive HTML Summary (Mobile-Friendly & Accessible) -->
-      <div class="resume-pane resume-body" id="resumePaneSummary">
+      <div class="resume-pane resume-body" id="resumePaneSummary" data-lenis-prevent>
         <div class="resume-title">Arsyad Grant Saputro</div>
         <div class="resume-subtitle" data-i18n="resumeSubtitle">Bachelor's, Computer Science · Universitas Diponegoro (GPA 3.55 · Cum Laude)</div>
         <div class="resume-contact">
@@ -1339,7 +1368,7 @@
   <!-- ============ CERTIFICATE & PHOTO LIGHTBOX MODAL ============ -->
   <div class="modal cert-modal" id="certModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="certModalTitle">
     <div class="modal__backdrop" id="certModalBackdrop"></div>
-    <div class="modal__dialog cert-modal__dialog">
+    <div class="modal__dialog cert-modal__dialog" data-lenis-prevent>
       <div class="modal__head">
         <h3 id="certModalTitle" class="cert-modal__title">Pratinjau Sertifikat</h3>
         <div class="modal__actions">
@@ -1365,8 +1394,14 @@
   </div>
 
   <!-- Translation Dictionary -->
-  <script src="js/translations.js?v=202611"></script>
+  <script src="js/translations.js?v=202611c"></script>
+  <!-- Motion & Scroll Libraries (Local Vendor) -->
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/lenis.min.js" defer></script>
   <!-- Main Application Logic -->
-  <script src="js/main.js?v=202611" defer></script>
+  <script src="js/main.js?v=202611c" defer></script>
+  <!-- Scroll & Motion Choreography -->
+  <script src="js/motion.js?v=202611c" defer></script>
 </body>
 </html>
