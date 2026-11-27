@@ -34,9 +34,30 @@
         }
       }
     });
+    decorateRollLinks();
     syncToggleLabels();
     document.dispatchEvent(new CustomEvent("langchange", { detail: { lang } }));
   };
+
+  function decorateRollLinks() {
+    $$(".nav__link").forEach((link) => {
+      const raw = link.textContent.trim();
+      if (!raw) return;
+      const roll = document.createElement("span");
+      roll.className = "roll";
+      roll.setAttribute("aria-hidden", "true");
+      [...raw].forEach((ch, idx) => {
+        const span = document.createElement("span");
+        span.className = "ch";
+        span.style.setProperty("--i", String(idx));
+        span.textContent = ch === " " ? "\u00A0" : ch;
+        roll.appendChild(span);
+      });
+      link.setAttribute("aria-label", raw);
+      link.textContent = "";
+      link.appendChild(roll);
+    });
+  }
 
   /* ==========================================================================
      2. LIGHT / DARK THEME TOGGLE (Navy #1d2c49 <-> Ivory #f4efe6)
@@ -70,15 +91,8 @@
   }
 
   let themeTransitionTimer;
-  const applyTheme = (theme, animate = false) => {
-    if (animate && !userPausedMotion && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.documentElement.classList.add("theme-transitioning");
-      clearTimeout(themeTransitionTimer);
-      themeTransitionTimer = setTimeout(() => {
-        document.documentElement.classList.remove("theme-transitioning");
-      }, 300);
-    }
-    currentTheme = theme === "light" ? "light" : "dark";
+  const setThemeDOM = (nextTheme) => {
+    currentTheme = nextTheme === "light" ? "light" : "dark";
     localStorage.setItem("portfolio_theme", currentTheme);
     if (currentTheme === "light") {
       document.documentElement.setAttribute("data-theme", "light");
@@ -90,6 +104,35 @@
     syncToggleLabels();
   };
 
+  const applyTheme = (theme, animate = false, originEl = null) => {
+    const canAnimate = animate && !userPausedMotion && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (canAnimate && typeof document.startViewTransition === "function") {
+      const rect = originEl?.getBoundingClientRect?.();
+      const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 80;
+      const y = rect ? rect.top + rect.height / 2 : 32;
+      const maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      const transition = document.startViewTransition(() => setThemeDOM(theme));
+      transition.ready
+        .then(() => {
+          document.documentElement.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxR}px at ${x}px ${y}px)`] },
+            { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+          );
+        })
+        .catch(() => {});
+      return;
+    }
+
+    if (canAnimate) {
+      document.documentElement.classList.add("theme-transitioning");
+      clearTimeout(themeTransitionTimer);
+      themeTransitionTimer = setTimeout(() => {
+        document.documentElement.classList.remove("theme-transitioning");
+      }, 300);
+    }
+    setThemeDOM(theme);
+  };
+
   const applyMotionPref = (paused) => {
     userPausedMotion = Boolean(paused);
     localStorage.setItem("portfolio_reduce_motion", String(userPausedMotion));
@@ -98,8 +141,8 @@
     document.dispatchEvent(new CustomEvent("motionchange", { detail: { paused: userPausedMotion } }));
   };
 
-  themeToggle?.addEventListener("click", () => applyTheme(currentTheme === "light" ? "dark" : "light", true));
-  mobileThemeBtn?.addEventListener("click", () => applyTheme(currentTheme === "light" ? "dark" : "light", true));
+  themeToggle?.addEventListener("click", () => applyTheme(currentTheme === "light" ? "dark" : "light", true, themeToggle));
+  mobileThemeBtn?.addEventListener("click", () => applyTheme(currentTheme === "light" ? "dark" : "light", true, mobileThemeBtn));
   motionToggle?.addEventListener("click", () => applyMotionPref(!userPausedMotion));
   mobileMotionBtn?.addEventListener("click", () => applyMotionPref(!userPausedMotion));
 

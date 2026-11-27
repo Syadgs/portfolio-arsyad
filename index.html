@@ -42,7 +42,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=202611h" />
+  <link rel="stylesheet" href="css/style.css?v=202611i" />
 
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
@@ -148,8 +148,9 @@
   </div>
 
   <main>
-    <!-- ============ HERO SECTION (Rauno Freiberg + Emil Kowalski + Benjamin Von Wong) ============ -->
+    <!-- ============ HERO SECTION (Full-Bleed Interactive Fluid Ink Behind Typography) ============ -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
+      <canvas id="heroFluidCanvas" class="hero__fluid" aria-hidden="true"></canvas>
       <div class="container">
         <div class="hero__grid">
           <!-- Left: Now line, Pitch Headline, Availability & CTAs, Proof -->
@@ -181,6 +182,7 @@
             <p class="hero__proof" data-i18n="heroProof">
               Dipresentasikan di iCoMB 2026 Malaysia · Diliput JatengDaily &amp; Kompasiana · Dipakai warga RW 08 Sambiroto · Cum Laude UNDIP (IPK 3.55)
             </p>
+            <p class="hero__hint" data-i18n="heroFluidHint">Geser kursor atau klik latar untuk mengaduk tinta</p>
           </div>
 
           <!-- Right: Crisp, Compact Static Portrait -->
@@ -208,29 +210,6 @@
         <p class="manifesto__text reveal" data-i18n="aboutText">
           Saya membangun perangkat lunak yang menjembatani data dan orang yang memakainya — dari sensor kualitas air di keramba, buku kas warga RW, sampai alur ERP perusahaan. Fokus saya sederhana: memahami kebutuhan dengan benar, merapikan datanya, lalu memastikan sistemnya benar-benar dipakai.
         </p>
-      </div>
-    </section>
-
-    <!-- ============ INTERACTIVE FLUID & INK TRAY (Tactile Playground) ============ -->
-    <section class="tray-band" id="playground" aria-label="Studio Riak Air & Tinta Interaktif">
-      <div class="container">
-        <div class="tray-card reveal">
-          <div class="tray-card__head">
-            <div class="tray-card__meta">
-              <span class="badge badge--subtle" data-i18n="trayBadge">Studio Interaktif</span>
-              <span class="tray-card__hint" data-i18n="trayHint">Klik untuk teteskan · Geser kursor untuk mengaduk arus</span>
-            </div>
-            <div class="tray-card__controls">
-              <button type="button" class="preview-tab" id="trayDropBtn" data-i18n="trayDrop">Teteskan</button>
-              <button type="button" class="preview-tab" id="trayStirBtn" data-i18n="trayStir">Aduk</button>
-              <button type="button" class="preview-tab" id="trayResetBtn" data-i18n="trayReset">Reset</button>
-            </div>
-          </div>
-          <div class="tray-stage" id="trayStage">
-            <canvas id="rippleCanvas" aria-label="Kanvas riak air dan tinta interaktif"></canvas>
-            <span class="tray-stats" id="trayStats">Ripples · 0</span>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -292,11 +271,6 @@
 
               <!-- Interface Preview Frame (Screenshots + Interactive WSM Simulator) -->
               <div class="project-preview" data-preview="aqualife" aria-label="Pratinjau antarmuka AquaLife">
-                <div class="preview-bar">
-                  <span class="preview-dots"><i></i><i></i><i></i></span>
-                  <span class="preview-url">aqualife · water-quality-ews</span>
-                  <span class="preview-live"><i></i>LIVE</span>
-                </div>
                 <div class="preview-body">
                   <div class="preview-head-row">
                     <div class="preview-tabs" role="tablist" aria-label="AquaLife view mode">
@@ -399,11 +373,6 @@
               </div>
 
               <div class="project-preview" data-preview="rwpay" aria-label="Pratinjau antarmuka RWPay">
-                <div class="preview-bar">
-                  <span class="preview-dots"><i></i><i></i><i></i></span>
-                  <span class="preview-url">rwpay · rw08-sambiroto</span>
-                  <span class="preview-live"><i></i>SYNC</span>
-                </div>
                 <div class="preview-body">
                   <div class="preview-head-row">
                     <div class="preview-tabs" role="tablist" aria-label="RWPay view mode">
@@ -486,11 +455,6 @@
               </div>
 
               <div class="project-preview" data-preview="essms" aria-label="Pratinjau antarmuka ESSMS_SE">
-                <div class="preview-bar">
-                  <span class="preview-dots"><i></i><i></i><i></i></span>
-                  <span class="preview-url">essms-se · erp-workflows</span>
-                  <span class="preview-live"><i></i>RBAC</span>
-                </div>
                 <div class="preview-body">
                   <div class="preview-head-row">
                     <div class="preview-tabs" role="group" aria-label="ESSMS ERP modules">
@@ -1389,13 +1353,15 @@
   </div>
 
   <!-- Translation Dictionary -->
-  <script src="js/translations.js?v=202611h"></script>
+  <script src="js/translations.js?v=202611i"></script>
   <!-- GSAP & ScrollTrigger (Desktop Sticky Stack Only) -->
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
   <!-- Main Application Logic -->
-  <script src="js/main.js?v=202611h" defer></script>
-  <!-- Progressive Desktop Stacking & Project Spotlight -->
-  <script src="js/motion.js?v=202611h" defer></script>
+  <script src="js/main.js?v=202611i" defer></script>
+  <!-- Full-Bleed Hero Fluid Ink Engine -->
+  <script src="js/fluid-hero.js?v=202611i" defer></script>
+  <!-- Progressive Desktop Stacking, Spotlight & Project Simulators -->
+  <script src="js/motion.js?v=202611i" defer></script>
 </body>
 </html>
