@@ -42,7 +42,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=202611k" />
+  <link rel="stylesheet" href="css/style.css?v=202611m" />
 
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
@@ -269,57 +269,18 @@
                 </div>
               </div>
 
-              <!-- Interface Preview Frame (Screenshots + Interactive WSM Simulator) -->
-              <div class="project-preview" data-preview="aqualife" aria-label="Pratinjau antarmuka AquaLife">
+              <!-- Interface Preview Frame (Real Screenshots) -->
+              <div class="project-preview" data-preview="aqualife" data-gallery="aqualife" aria-label="Pratinjau antarmuka AquaLife">
                 <div class="preview-body">
-                  <div class="preview-head-row">
-                    <div class="preview-tabs" role="tablist" aria-label="AquaLife view mode">
-                      <button type="button" class="preview-tab is-active" role="tab" aria-selected="true" data-mode-btn="shot" data-i18n="previewTabShot">Tampilan Asli</button>
-                      <button type="button" class="preview-tab" role="tab" aria-selected="false" data-mode-btn="sim" data-i18n="previewTabSim">Simulator Interaktif</button>
-                    </div>
-                    <span class="preview-pill" data-aqua-score>WSM 87.4 · Optimal</span>
+                  <div class="project-shot" id="aquaShotBtn" data-gallery-btn data-open-cert="assets/images/projects/aqualife-calc.png" data-cert-name="AquaLife — Hitung Kualitas Air (WSM)" role="button" tabindex="0">
+                    <img id="aquaShotImg" data-gallery-img src="assets/images/projects/aqualife-calc.png" alt="Tampilan Hitung Kualitas Air AquaLife" width="1600" height="900" decoding="async" />
+                    <span class="project-shot__hint" data-i18n="previewZoomHint">Klik gambar untuk perbesar ↗</span>
                   </div>
 
-                  <!-- Pane 1: Real Screenshots -->
-                  <div class="preview-pane is-active" data-mode-pane="shot">
-                    <button type="button" class="preview-shot" id="aquaShotBtn" data-open-cert="assets/images/projects/aqualife-calc.png" data-cert-name="AquaLife — Hitung Kualitas Air (WSM)">
-                      <img id="aquaShotImg" src="assets/images/projects/aqualife-calc.png" alt="Tampilan Hitung Kualitas Air AquaLife" loading="lazy" />
-                      <span class="preview-shot__hint" data-i18n="previewZoomHint">Klik gambar untuk perbesar ↗</span>
-                    </button>
-                    <div class="preview-tabs preview-tabs--shots" role="group" aria-label="Pilih screenshot AquaLife">
-                      <button type="button" class="preview-tab is-active" data-aqua-shot="assets/images/projects/aqualife-calc.png" data-shot-title="AquaLife — Hitung Kualitas Air (WSM)">Perhitungan</button>
-                      <button type="button" class="preview-tab" data-aqua-shot="assets/images/projects/aqualife-landing.png" data-shot-title="AquaLife — Halaman Utama &amp; Keramba IMTA">Landing</button>
-                      <button type="button" class="preview-tab" data-aqua-shot="assets/images/projects/aqualife-admin.png" data-shot-title="AquaLife — Kelola Pengguna &amp; RBAC">Admin RBAC</button>
-                    </div>
-                  </div>
-
-                  <!-- Pane 2: Interactive WSM & EWS Simulator -->
-                  <div class="preview-pane" data-mode-pane="sim">
-                    <div class="preview-spark" aria-hidden="true">
-                      <svg viewBox="0 0 280 54" width="280" height="54" preserveAspectRatio="none">
-                        <line x1="0" y1="18" x2="280" y2="18" class="spark-grid" />
-                        <line x1="0" y1="36" x2="280" y2="36" class="spark-grid" />
-                        <path data-aqua-path d="M 4 38 C 44 36, 72 28, 108 30 C 146 32, 180 20, 224 18 C 248 17, 264 14, 274 13" />
-                        <circle data-aqua-dot cx="274" cy="13" r="3.5" />
-                      </svg>
-                    </div>
-                    <div class="sim-sliders">
-                      <label class="sim-slider">
-                        <span>DO</span>
-                        <input type="range" min="3.0" max="9.0" step="0.1" value="6.8" data-sim-do aria-label="Dissolved Oxygen" />
-                        <b data-aqua-val>6.8 mg/L</b>
-                      </label>
-                      <label class="sim-slider">
-                        <span>pH</span>
-                        <input type="range" min="5.5" max="9.5" step="0.1" value="7.9" data-sim-ph aria-label="Water pH" />
-                        <b data-aqua-val>7.9</b>
-                      </label>
-                      <label class="sim-slider">
-                        <span>Temp</span>
-                        <input type="range" min="22.0" max="34.0" step="0.2" value="28.4" data-sim-temp aria-label="Water Temperature" />
-                        <b data-aqua-val>28.4 °C</b>
-                      </label>
-                    </div>
+                  <div class="preview-tabs preview-tabs--shots" role="group" aria-label="Pilih screenshot AquaLife">
+                    <button type="button" class="preview-tab is-active" data-shot-src="assets/images/projects/aqualife-calc.png" data-shot-title="AquaLife — Hitung Kualitas Air (WSM)" data-shot-fit="cover">Perhitungan</button>
+                    <button type="button" class="preview-tab" data-shot-src="assets/images/projects/aqualife-landing.png" data-shot-title="AquaLife — Halaman Utama &amp; Keramba IMTA" data-shot-fit="cover">Landing</button>
+                    <button type="button" class="preview-tab" data-shot-src="assets/images/projects/aqualife-admin.png" data-shot-title="AquaLife — Kelola Pengguna &amp; RBAC" data-shot-fit="cover">Admin RBAC</button>
                   </div>
 
                   <ul class="preview-list">
@@ -372,35 +333,17 @@
                 </div>
               </div>
 
-              <div class="project-preview" data-preview="rwpay" aria-label="Pratinjau antarmuka RWPay">
+              <div class="project-preview" data-preview="rwpay" data-gallery="rwpay" aria-label="Pratinjau antarmuka RWPay">
                 <div class="preview-body">
-                  <div class="preview-head-row">
-                    <div class="preview-tabs" role="tablist" aria-label="RWPay view mode">
-                      <button type="button" class="preview-tab is-active" role="tab" aria-selected="true" data-mode-btn="shot" data-i18n="previewTabShot">Tampilan Asli</button>
-                      <button type="button" class="preview-tab" role="tab" aria-selected="false" data-mode-btn="sim" data-i18n="previewTabSim">Simulator Interaktif</button>
-                    </div>
-                    <span class="preview-pill" data-rw-rate>75% Collected</span>
+                  <div class="project-shot" data-gallery-btn data-open-cert="assets/images/projects/rwpay-dashboard.png" data-cert-name="RWPay — Dashboard Ringkasan Kas &amp; Tunggakan" role="button" tabindex="0">
+                    <img data-gallery-img src="assets/images/projects/rwpay-dashboard.png" alt="Tampilan Dashboard RWPay RW 08 Sambiroto" width="1600" height="900" decoding="async" />
+                    <span class="project-shot__hint" data-i18n="previewZoomHint">Klik gambar untuk perbesar ↗</span>
                   </div>
 
-                  <!-- Pane 1: Real Screenshot -->
-                  <div class="preview-pane is-active" data-mode-pane="shot">
-                    <button type="button" class="preview-shot" data-open-cert="assets/images/projects/rwpay-landing.png" data-cert-name="RWPay — Sistem Pembayaran Iuran RW 08 Sambiroto">
-                      <img src="assets/images/projects/rwpay-landing.png" alt="Tampilan Landing Page RWPay RW 08 Sambiroto" loading="lazy" />
-                      <span class="preview-shot__hint" data-i18n="previewZoomHint">Klik gambar untuk perbesar ↗</span>
-                    </button>
-                  </div>
-
-                  <!-- Pane 2: Interactive Civic Ledger -->
-                  <div class="preview-pane" data-mode-pane="sim">
-                    <div class="preview-progress" aria-hidden="true">
-                      <span data-rw-bar style="width: 75%"></span>
-                    </div>
-                    <div class="preview-ledger">
-                      <button type="button" class="ledger-row is-highlight" data-rw-toggle data-paid="true"><span>RT 01 · Kas Bulanan</span><b class="ledger-status ledger-status--ok">Paid ✓</b></button>
-                      <button type="button" class="ledger-row is-highlight" data-rw-toggle data-paid="true"><span>RT 02 · Kas Bulanan</span><b class="ledger-status ledger-status--ok">Paid ✓</b></button>
-                      <button type="button" class="ledger-row is-highlight" data-rw-toggle data-paid="true"><span>RT 03 · Rekap Iuran</span><b class="ledger-status ledger-status--ok">Paid ✓</b></button>
-                      <button type="button" class="ledger-row" data-rw-toggle data-paid="false"><span>RT 04 · Iuran Warga</span><b class="ledger-status">Due</b></button>
-                    </div>
+                  <div class="preview-tabs preview-tabs--shots" role="group" aria-label="Pilih screenshot RWPay">
+                    <button type="button" class="preview-tab is-active" data-shot-src="assets/images/projects/rwpay-dashboard.png" data-shot-title="RWPay — Dashboard Ringkasan Kas &amp; Tunggakan" data-shot-fit="cover">Dashboard</button>
+                    <button type="button" class="preview-tab" data-shot-src="assets/images/projects/rwpay-landing.png" data-shot-title="RWPay — Halaman Utama RW 08 Sambiroto" data-shot-fit="cover">Landing</button>
+                    <button type="button" class="preview-tab" data-shot-src="assets/images/projects/rwpay-report.png" data-shot-title="RWPay — Ekspor Laporan Keuangan Bulanan" data-shot-fit="contain">Laporan PDF</button>
                   </div>
 
                   <ul class="preview-list">
@@ -413,72 +356,65 @@
             </div>
           </article>
 
-          <!-- Project 3: ESSMS_SE -->
-          <article class="project-card stack__card" id="project-essms">
+          <!-- Project 3: Klinik Pratama Kalisari Healthcare (Homecare Kalisari) -->
+          <article class="project-card stack__card" id="project-kalisari">
             <div class="project-card__top">
-              <span class="project-card__index">03 / ESSMS_SE</span>
+              <span class="project-card__index">03 / KALISARI HEALTHCARE</span>
               <div class="project-card__tags">
-                <span class="badge badge--subtle" data-i18n="essmsBadge1">Enterprise Resource Planning</span>
-                <span class="badge badge--subtle" data-i18n="essmsBadge2">O2C · P2P · Inventory</span>
+                <span class="badge badge--subtle" data-i18n="kalisariBadge1">Magang · Healthcare</span>
+                <span class="badge badge--subtle" data-i18n="kalisariBadge2">Booking &amp; Klinik</span>
               </div>
             </div>
 
             <div class="project-card__body">
               <div class="project-card__main">
-                <h3 class="project-card__title">ESSMS_SE</h3>
-                <p class="project-card__sub" data-i18n="essmsSub">End-to-End Enterprise Resource Planning (ERP) Web System</p>
-                <p class="project-card__summary" data-i18n="essmsSummary">
-                  Merancang arsitektur sistem ERP berbasis web dari ujung ke ujung yang mereplikasi alur bisnis inti Order-to-Cash (O2C), Procure-to-Pay (P2P), dan Inventory Management. Dilengkapi autentikasi aman serta Role-Based Access Control (RBAC) dengan NextAuth, otomasi purchase order, pelacakan pembayaran, kontrol stok real-time, dan pembuatan invoice PDF.
+                <h3 class="project-card__title" data-i18n="kalisariTitle">Homecare Kalisari</h3>
+                <p class="project-card__sub" data-i18n="kalisariSub">Sistem Informasi Layanan Kesehatan &amp; Reservasi Pasien</p>
+                <p class="project-card__summary" data-i18n="kalisariDesc">
+                  Aplikasi web layanan kesehatan dan reservasi janji temu pasien untuk mendigitalkan pendaftaran klinik. Dilengkapi validasi ketersediaan slot di backend, logika penomoran antrean otomatis, dan pelacakan status administrasi untuk memangkas waktu tunggu.
                 </p>
 
                 <dl class="project-facts">
                   <div class="fact-row">
-                    <dt data-i18n="essmsScopeLabel">Modul Inti</dt>
-                    <dd data-i18n="essmsScopeDesc">Order-to-Cash (O2C), Procure-to-Pay (P2P), &amp; Inventory Management.</dd>
+                    <dt data-i18n="kalisariCtxLabel">Konteks</dt>
+                    <dd data-i18n="kalisariCtxDesc">Magang · Klinik Pratama Kalisari Healthcare · Jan – Feb 2025</dd>
                   </div>
                   <div class="fact-row">
-                    <dt data-i18n="essmsAuthLabel">Keamanan</dt>
-                    <dd data-i18n="essmsAuthDesc">Autentikasi &amp; Role-Based Access Control (RBAC) berbasis <b>NextAuth</b>.</dd>
+                    <dt data-i18n="kalisariRoleLabel">Peran</dt>
+                    <dd data-i18n="kalisariRoleDesc"><b>Full-Stack Web Developer</b> — validasi slot backend, penomoran antrean otomatis, &amp; dashboard analitik.</dd>
                   </div>
                 </dl>
 
                 <div class="project-card__actions">
                   <div class="chips">
-                    <span class="chip">Next.js</span>
+                    <span class="chip">PHP</span>
+                    <span class="chip">Laravel</span>
                     <span class="chip">React</span>
-                    <span class="chip">TypeScript</span>
-                    <span class="chip">PostgreSQL</span>
-                    <span class="chip">NextAuth</span>
+                    <span class="chip">Tailwind CSS</span>
+                    <span class="chip">MySQL</span>
                   </div>
                   <a href="https://github.com/Syadgs" target="_blank" rel="noopener noreferrer" class="project-link" data-i18n="projLinkRepo">Lihat GitHub ↗</a>
                 </div>
               </div>
 
-              <div class="project-preview" data-preview="essms" aria-label="Pratinjau antarmuka ESSMS_SE">
+              <div class="project-preview" data-preview="kalisari" data-gallery="kalisari" aria-label="Pratinjau antarmuka Homecare Kalisari">
                 <div class="preview-body">
-                  <div class="preview-head-row">
-                    <div class="preview-tabs" role="group" aria-label="ESSMS ERP modules">
-                      <button type="button" class="preview-tab is-active" data-erp-tab="0">O2C</button>
-                      <button type="button" class="preview-tab" data-erp-tab="1">P2P</button>
-                      <button type="button" class="preview-tab" data-erp-tab="2">Inventory</button>
-                      <button type="button" class="preview-tab preview-tab--action" data-erp-trigger data-i18n="erpTriggerBtn">Jalankan Alur ↻</button>
-                    </div>
-                    <span class="preview-pill" data-erp-badge>Order-to-Cash</span>
+                  <div class="project-shot" data-gallery-btn data-open-cert="assets/images/projects/kalisari-dashboard.png" data-cert-name="Klinik Kalisari — Dashboard Analitik &amp; Rating Dokter" role="button" tabindex="0">
+                    <img data-gallery-img src="assets/images/projects/kalisari-dashboard.png" alt="Dashboard Analitik Klinik Pratama Kalisari Healthcare" width="1600" height="900" decoding="async" />
+                    <span class="project-shot__hint" data-i18n="previewZoomHint">Klik gambar untuk perbesar ↗</span>
                   </div>
-                  <div class="preview-pipeline" data-erp-pipeline>
-                    <div class="pipeline-row" data-erp-line="0"><span>Sales Order #SO-2041</span><b class="pipeline-state">Verified</b></div>
-                    <div class="pipeline-row" data-erp-line="1"><span>Payment Reconciliation</span><b class="pipeline-state">Settled</b></div>
-                    <div class="pipeline-row" data-erp-line="2"><span>PDF Tax Invoice</span><b class="pipeline-state">Ready</b></div>
+
+                  <div class="preview-tabs preview-tabs--shots" role="group" aria-label="Pilih screenshot Homecare Kalisari">
+                    <button type="button" class="preview-tab is-active" data-shot-src="assets/images/projects/kalisari-dashboard.png" data-shot-title="Klinik Kalisari — Dashboard Analitik &amp; Rating Dokter" data-shot-fit="cover">Dashboard</button>
+                    <button type="button" class="preview-tab" data-shot-src="assets/images/projects/kalisari-landing.png" data-shot-title="Klinik Kalisari — Beranda &amp; Daftar Layanan" data-shot-fit="cover">Beranda</button>
+                    <button type="button" class="preview-tab" data-shot-src="assets/images/projects/kalisari-regist.png" data-shot-title="Klinik Kalisari — Formulir Pendaftaran Pasien Baru" data-shot-fit="contain">Pendaftaran</button>
+                    <button type="button" class="preview-tab" data-shot-src="assets/images/projects/kalisari-location.png" data-shot-title="Klinik Kalisari — Layanan Homecare &amp; Lokasi Peta" data-shot-fit="contain">Homecare &amp; Lokasi</button>
                   </div>
-                  <div class="preview-metrics">
-                    <div><small>Order-to-Cash</small><b>Active</b></div>
-                    <div><small>Procure-to-Pay</small><b>PO Sync</b></div>
-                    <div><small>Inventory</small><b>Real-Time</b></div>
-                    <div><small>Billing</small><b>PDF Inv.</b></div>
-                  </div>
+
                   <ul class="preview-list">
-                    <li data-i18n="essmsFeat1">Pemrosesan Purchase Order &amp; pelacakan pembayaran otomatis</li>
-                    <li data-i18n="essmsFeat2">Kontrol stok inventaris real-time &amp; generator <b>PDF Invoice</b></li>
+                    <li data-i18n="kalisariFeat1">Validasi ketersediaan slot &amp; penomoran antrean otomatis di backend</li>
+                    <li data-i18n="kalisariFeat2">Dashboard analitik pasien, statistik rating dokter, &amp; manajemen pegawai</li>
+                    <li data-i18n="kalisariFeat3">Pendaftaran pasien baru/lama, layanan <b>Homecare</b>, &amp; integrasi peta lokasi</li>
                   </ul>
                 </div>
               </div>
@@ -490,18 +426,19 @@
         <div class="subhead reveal" data-i18n="secSupporting">Proyek Lainnya &amp; Implementasi Lapangan</div>
 
         <div class="mini-grid">
-          <article class="mini-card reveal" id="project-homecare-kalisari">
+          <article class="mini-card reveal" id="project-essms">
             <div class="mini-card__body">
               <div class="mini-card__head">
-                <span class="badge badge--subtle">04 · Healthcare</span>
+                <span class="badge badge--subtle">04 · ERP System</span>
               </div>
-              <h4 data-i18n="kalisariTitle">Homecare Kalisari</h4>
-              <p data-i18n="kalisariDesc">Aplikasi web layanan kesehatan dan reservasi janji temu pasien untuk mendigitalkan pendaftaran klinik. Dilengkapi validasi ketersediaan slot di backend, logika penomoran antrean otomatis, dan pelacakan status administrasi untuk memangkas waktu tunggu.</p>
+              <h4>ESSMS_SE</h4>
+              <p data-i18n="essmsSummary">Merancang arsitektur sistem ERP berbasis web dari ujung ke ujung yang mereplikasi alur bisnis inti Order-to-Cash (O2C), Procure-to-Pay (P2P), dan Inventory Management. Dilengkapi autentikasi aman serta Role-Based Access Control (RBAC) dengan NextAuth, otomasi purchase order, pelacakan pembayaran, kontrol stok real-time, dan pembuatan invoice PDF.</p>
               <div class="mini-card__chips chips">
-                <span class="chip">Laravel</span>
+                <span class="chip">Next.js</span>
                 <span class="chip">React</span>
-                <span class="chip">Tailwind CSS</span>
-                <span class="chip">MySQL</span>
+                <span class="chip">TypeScript</span>
+                <span class="chip">PostgreSQL</span>
+                <span class="chip">NextAuth</span>
               </div>
             </div>
           </article>
@@ -704,6 +641,7 @@
         </header>
 
         <ol class="timeline">
+          <span class="timeline__progress" id="timelineProgress" aria-hidden="true"></span>
           <!-- Job 0: Ce-MEBSA UNDIP -->
           <li class="timeline-item reveal">
             <div class="timeline-when">
@@ -1383,15 +1321,15 @@
   </div>
 
   <!-- Translation Dictionary -->
-  <script src="js/translations.js?v=202611k"></script>
+  <script src="js/translations.js?v=202611m"></script>
   <!-- GSAP & ScrollTrigger (Desktop Sticky Stack Only) -->
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
   <!-- Main Application Logic -->
-  <script src="js/main.js?v=202611k" defer></script>
+  <script src="js/main.js?v=202611m" defer></script>
   <!-- Full-Bleed Hero Fluid Ink Engine -->
-  <script src="js/fluid-hero.js?v=202611k" defer></script>
-  <!-- Progressive Desktop Stacking, Spotlight & Project Simulators -->
-  <script src="js/motion.js?v=202611k" defer></script>
+  <script src="js/fluid-hero.js?v=202611m" defer></script>
+  <!-- Progressive Desktop Stacking, Spotlight & Screenshot Switcher -->
+  <script src="js/motion.js?v=202611m" defer></script>
 </body>
 </html>

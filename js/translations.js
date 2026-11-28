@@ -98,9 +98,19 @@ const TRANSLATIONS = {
     essmsFeat1: "Pemrosesan Purchase Order &amp; pelacakan pembayaran otomatis",
     essmsFeat2: "Kontrol stok inventaris real-time &amp; generator <b>PDF Invoice</b>",
 
-    // Supporting Projects
+    // Supporting Projects & Featured Healthcare Project (Kalisari)
     secSupporting: "Proyek Lainnya &amp; Implementasi Lapangan",
+    kalisariBadge1: "Magang · Healthcare",
+    kalisariBadge2: "Booking &amp; Klinik",
     kalisariTitle: "Homecare Kalisari",
+    kalisariSub: "Sistem Informasi Layanan Kesehatan &amp; Reservasi Pasien",
+    kalisariCtxLabel: "Konteks",
+    kalisariCtxDesc: "Magang · Klinik Pratama Kalisari Healthcare · Jan – Feb 2025",
+    kalisariRoleLabel: "Peran",
+    kalisariRoleDesc: "<b>Full-Stack Web Developer</b> — validasi slot backend, penomoran antrean otomatis, &amp; dashboard analitik.",
+    kalisariFeat1: "Validasi ketersediaan slot &amp; penomoran antrean otomatis di backend",
+    kalisariFeat2: "Dashboard analitik pasien, statistik rating dokter, &amp; manajemen pegawai",
+    kalisariFeat3: "Pendaftaran pasien baru/lama, layanan <b>Homecare</b>, &amp; integrasi peta lokasi",
     kalisariDesc: "Aplikasi web layanan kesehatan dan reservasi janji temu pasien untuk mendigitalkan pendaftaran klinik. Dilengkapi validasi ketersediaan slot di backend, logika penomoran antrean otomatis, dan pelacakan status administrasi untuk memangkas waktu tunggu.",
     portfolioTitle: "Personal Developer Portfolio Website",
     portfolioDesc: "Merancang dan men-deploy situs portofolio statis yang responsif dan ringan tanpa ketergantungan framework eksternal untuk menampilkan proyek rekayasa perangkat lunak, artefak analisis sistem, keahlian teknis, serta publikasi riset.",
@@ -366,9 +376,19 @@ const TRANSLATIONS = {
     essmsFeat1: "Automated purchase order processing &amp; payment tracking",
     essmsFeat2: "Real-time inventory stock control &amp; <b>PDF Invoice</b> generation",
 
-    // Supporting Projects
+    // Supporting Projects & Featured Healthcare Project (Kalisari)
     secSupporting: "Additional Projects &amp; Field Implementations",
+    kalisariBadge1: "Internship · Healthcare",
+    kalisariBadge2: "Clinic &amp; Booking",
     kalisariTitle: "Homecare Kalisari",
+    kalisariSub: "Healthcare Service &amp; Patient Appointment Booking System",
+    kalisariCtxLabel: "Context",
+    kalisariCtxDesc: "Internship · Klinik Pratama Kalisari Healthcare · Jan – Feb 2025",
+    kalisariRoleLabel: "Role",
+    kalisariRoleDesc: "<b>Full-Stack Web Developer</b> — backend slot validation, automated queue logic, &amp; analytics dashboard.",
+    kalisariFeat1: "Backend slot availability validation &amp; automated queue numbering",
+    kalisariFeat2: "Patient analytics dashboard, doctor rating charts, &amp; staff management",
+    kalisariFeat3: "New/returning patient registration, <b>Homecare</b> flow, &amp; clinic map integration",
     kalisariDesc: "Developed a responsive healthcare service and patient appointment booking web application to digitize clinic registration and service scheduling workflows. Engineered backend slot availability validation, automated queue numbering logic, and administrative status tracking to streamline check-ins.",
     portfolioTitle: "Personal Developer Portfolio Website",
     portfolioDesc: "Designed and deployed a responsive, fast-loading static personal portfolio website without external framework overhead to showcase full-stack software engineering projects, system analysis artifacts, technical proficiencies, and research highlights.",
