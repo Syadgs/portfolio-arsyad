@@ -67,6 +67,7 @@
     const nodes = [];
     let current;
     while ((current = walker.nextNode())) {
+      if (current.parentElement?.closest(".word-h")) continue;
       if (current.nodeValue && current.nodeValue.trim()) nodes.push(current);
     }
     nodes.forEach((textNode) => {
@@ -104,7 +105,7 @@
   }
 
   /* ==========================================================================
-     2. LIGHT / DARK THEME TOGGLE (Navy #1d2c49 <-> Ivory #f4efe6)
+     2. LIGHT / DARK THEME TOGGLE (Obsidian #0c0c0e <-> Alabaster #ecebe7)
      ========================================================================== */
   const themeToggle = $("#themeToggle");
   const mobileThemeBtn = $("#mobileThemeBtn");
@@ -234,6 +235,42 @@
   const railDots = $$(".rail-dot");
   const sectionIds = ["hero", "projects", "publications", "experience", "skills", "certifications", "connect"];
   const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+  const projectsEl = $("#projects");
+  const ambientMatrix = $("#ambientMatrix");
+  const ambientVideo = $("#ambientMatrixVideo");
+  let ambientLoaded = false;
+
+  if (ambientVideo) {
+    ambientVideo.addEventListener("loadedmetadata", () => {
+      ambientVideo.playbackRate = 0.65;
+    });
+  }
+
+  const syncAmbientMatrix = () => {
+    if (!ambientMatrix || !ambientVideo || !projectsEl) return;
+    const reduced = userPausedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || document.hidden) {
+      ambientMatrix.classList.remove("is-active");
+      if (!ambientVideo.paused) ambientVideo.pause();
+      return;
+    }
+
+    const projectsTop = projectsEl.getBoundingClientRect().top;
+    if (!ambientLoaded && projectsTop <= window.innerHeight * 1.4 && ambientVideo.dataset.src) {
+      ambientLoaded = true;
+      ambientVideo.src = ambientVideo.dataset.src;
+    }
+
+    const active = projectsTop <= window.innerHeight * 0.72;
+    ambientMatrix.classList.toggle("is-active", active);
+    if (active) {
+      if (ambientLoaded && ambientVideo.paused) {
+        ambientVideo.play().catch(() => {});
+      }
+    } else if (!ambientVideo.paused) {
+      ambientVideo.pause();
+    }
+  };
 
   let navIndicator = null;
   let hoveredNavLink = null;
@@ -252,8 +289,7 @@
     }
     const left = targetLink.offsetLeft;
     const width = targetLink.offsetWidth;
-    navIndicator.style.width = `${width}px`;
-    navIndicator.style.transform = `translateX(${left}px)`;
+    navIndicator.style.transform = `translate3d(${left}px, 0, 0) scaleX(${(width / 100).toFixed(4)})`;
     navIndicator.classList.add("is-visible");
   };
 
@@ -275,9 +311,9 @@
     });
   }
 
-  const heroGrid = $(".hero__grid");
   let scrollTicking = false;
   let lastY = window.scrollY;
+  let lastActiveId = "";
   let targetPct = 0;
   let displayPct = 0;
   let progressRaf = null;
@@ -305,14 +341,6 @@
 
     nav?.classList.toggle("is-scrolled", y > 20);
 
-    // Subtle hero parallax depth on desktop while scrolling past hero
-    if (heroGrid && !userPausedMotion && window.innerWidth >= 1024 && y < window.innerHeight * 1.1) {
-      const shift = Math.min(y * 0.07, 42);
-      heroGrid.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
-    } else if (heroGrid && heroGrid.style.transform) {
-      heroGrid.style.transform = "";
-    }
-
     // Hysteresis prevents navbar flicker on tiny wheel/trackpad jitters
     if (nav && !(mobileMenu && mobileMenu.classList.contains("is-open"))) {
       const delta = y - lastY;
@@ -327,13 +355,17 @@
       if (sec.getBoundingClientRect().top <= probe) activeId = sec.id;
     });
 
-    navLinks.forEach((link) => {
-      link.classList.toggle("is-active", link.getAttribute("href") === `#${activeId}`);
-    });
-    railDots.forEach((dot) => {
-      dot.classList.toggle("is-active", dot.dataset.section === activeId);
-    });
-    syncNavIndicator();
+    if (activeId !== lastActiveId) {
+      lastActiveId = activeId;
+      navLinks.forEach((link) => {
+        link.classList.toggle("is-active", link.getAttribute("href") === `#${activeId}`);
+      });
+      railDots.forEach((dot) => {
+        dot.classList.toggle("is-active", dot.dataset.section === activeId);
+      });
+      syncNavIndicator();
+    }
+    syncAmbientMatrix();
   };
 
   // Smooth cubic-out anchor scrolling for all internal #section links
@@ -403,7 +435,7 @@
           cursorEl.classList.add("is-visible");
         }
         const hoverText = Boolean(e.target.closest?.(".hero__title, .manifesto__text, .sec-title"));
-        const hoverUI = Boolean(e.target.closest?.("a, button, .preview-shot, .cert-row--interactive, input[type='range']"));
+        const hoverUI = Boolean(e.target.closest?.("a, button, .project-shot, .timeline-image-item, .cert-row--interactive"));
         cursorEl.classList.toggle("is-hover-text", hoverText);
         cursorEl.classList.toggle("is-hover-ui", !hoverText && hoverUI);
         if (!curRaf) curRaf = requestAnimationFrame(tickCursor);
@@ -423,8 +455,13 @@
     },
     { passive: true }
   );
-  window.addEventListener("resize", updateOnScroll, { passive: true });
+  window.addEventListener("resize", () => {
+    updateOnScroll();
+    requestAnimationFrame(syncNavIndicator);
+  }, { passive: true });
   document.addEventListener("langchange", () => requestAnimationFrame(syncNavIndicator));
+  document.addEventListener("motionchange", syncAmbientMatrix);
+  document.addEventListener("visibilitychange", syncAmbientMatrix);
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => requestAnimationFrame(syncNavIndicator));
   }
@@ -434,12 +471,16 @@
      6. MOBILE MENU
      ========================================================================== */
   const toggle = $("#navToggle");
-  const setMobileMenu = (open) => {
+  const setMobileMenu = (open, restoreFocus = false) => {
     if (!toggle || !mobileMenu) return;
     toggle.setAttribute("aria-expanded", String(open));
     mobileMenu.classList.toggle("is-open", open);
+    mobileMenu.setAttribute("aria-hidden", String(!open));
+    if ("inert" in mobileMenu) mobileMenu.inert = !open;
     document.body.classList.toggle("is-locked", open);
+    if (!open && restoreFocus) toggle.focus();
   };
+  if (mobileMenu && "inert" in mobileMenu) mobileMenu.inert = true;
   toggle?.addEventListener("click", () => setMobileMenu(toggle.getAttribute("aria-expanded") !== "true"));
   if (mobileMenu) {
     $$("a", mobileMenu).forEach((a) => a.addEventListener("click", () => setMobileMenu(false)));
@@ -490,6 +531,64 @@
     showToast(currentLang === "id" ? "Email disalin ke clipboard!" : "Email copied to clipboard!");
   });
 
+  /* Hero fluid hint auto-dismisses softly once visitor interacts with Hero */
+  const heroSection = $("#hero");
+  const heroHint = $(".hero__hint");
+  if (heroSection && heroHint) {
+    let hintDismissed = false;
+    const dismissHint = () => {
+      if (hintDismissed) return;
+      hintDismissed = true;
+      setTimeout(() => heroHint.classList.add("is-dismissed"), 1400);
+    };
+    heroSection.addEventListener("pointermove", dismissHint, { passive: true, once: true });
+    heroSection.addEventListener("pointerdown", dismissHint, { passive: true, once: true });
+  }
+
+  /* Certification & Work Archive category filters */
+  const wireFilterGroup = (btnSelector, itemSelector, btnAttr, itemAttr) => {
+    const btns = $$(btnSelector);
+    const items = $$(itemSelector);
+    if (!btns.length || !items.length) return;
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset[btnAttr] || "all";
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        items.forEach((item) => {
+          const match = filter === "all" || item.dataset[itemAttr] === filter;
+          item.classList.toggle("is-hidden", !match);
+        });
+      });
+    });
+  };
+  wireFilterGroup("[data-cert-filter]", ".cert-registry .cert-row", "certFilter", "certCat");
+  wireFilterGroup("[data-project-filter]", ".archive-card", "projectFilter", "projectCat");
+
+  /* Smooth Obsidian-Gold Page Transition between index.html <-> work.html */
+  const pageVeil = document.createElement("div");
+  pageVeil.className = "page-veil";
+  pageVeil.setAttribute("aria-hidden", "true");
+  document.body.appendChild(pageVeil);
+  window.addEventListener("pageshow", () => pageVeil.classList.remove("is-entering"));
+
+  $$('a[href$=".html"], a[href*="index.html#"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target === "_blank") return;
+      if (userPausedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const href = link.getAttribute("href");
+      if (!href) return;
+      e.preventDefault();
+      pageVeil.classList.add("is-entering");
+      setTimeout(() => {
+        window.location.href = href;
+      }, 220);
+    });
+  });
+
   /* ==========================================================================
      9. RESUME MODAL (LIVE PDF PREVIEW + STRUCTURED TEXT SUMMARY)
      ========================================================================== */
@@ -538,60 +637,211 @@
   });
 
   /* ==========================================================================
-     10. CERTIFICATE & PHOTO LIGHTBOX MODAL
+     10. INTERACTIVE GALLERY & CERTIFICATE LIGHTBOX MODAL (Prev/Next + Arrows)
      ========================================================================== */
   const certModal = $("#certModal");
   const certModalImg = $("#certModalImg");
   const certModalTitle = $("#certModalTitle");
   const certModalDownload = $("#certModalDownload");
+  const certModalCounter = $("#certModalCounter");
+  const certModalNav = $("#certModalNav");
+  const certModalPrev = $("#certModalPrev");
+  const certModalNext = $("#certModalNext");
+  const BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  let lastCertFocus = null;
+  let galleryItems = [];
+  let galleryIdx = 0;
 
-  const openCertModal = (src, title) => {
-    if (!certModal || !certModalImg) return;
-    const cleanSrc = src.split("?")[0].split("#")[0];
-    const cleanFilename = cleanSrc.split("/").pop() || "arsyad-document.jpg";
-    certModalImg.src = src;
-    if (certModalTitle) certModalTitle.textContent = title || "Pratinjau Dokumen";
-    if (certModalDownload) {
-      certModalDownload.href = cleanSrc;
-      certModalDownload.setAttribute("download", cleanFilename);
+  const trapModalFocus = (modalEl, e) => {
+    if (!modalEl || e.key !== "Tab") return;
+    const focusables = $$('a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])', modalEl).filter(
+      (el) => el.offsetParent !== null
+    );
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
     }
+  };
+
+  const renderGallerySlide = (animate = false, dir = 0) => {
+    const item = galleryItems[galleryIdx];
+    if (!item || !certModalImg) return;
+    const clearMotionClasses = () => {
+      certModalImg.classList.remove("is-fading", "is-exit-left", "is-exit-right", "is-enter-left", "is-enter-right");
+    };
+    const applySlide = () => {
+      const cleanSrc = item.src.split("?")[0].split("#")[0];
+      const cleanFilename = cleanSrc.split("/").pop() || "arsyad-document.jpg";
+      certModalImg.src = item.src;
+      certModalImg.alt = item.title || "Pratinjau Dokumen Asli";
+      if (certModalTitle) certModalTitle.textContent = item.title || "Pratinjau Dokumen";
+      if (certModalDownload) {
+        certModalDownload.href = cleanSrc;
+        certModalDownload.setAttribute("download", cleanFilename);
+      }
+      if (certModalCounter) {
+        const showNav = galleryItems.length > 1;
+        certModalCounter.classList.toggle("is-hidden", !showNav);
+        certModalNav?.classList.toggle("is-hidden", !showNav);
+        certModalCounter.textContent = `${String(galleryIdx + 1).padStart(2, "0")} / ${String(galleryItems.length).padStart(2, "0")}`;
+      }
+      clearMotionClasses();
+      if (animate && dir !== 0 && !userPausedMotion) {
+        certModalImg.classList.add(dir > 0 ? "is-enter-right" : "is-enter-left");
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => clearMotionClasses());
+        });
+      }
+    };
+    if (animate && !userPausedMotion) {
+      clearMotionClasses();
+      certModalImg.classList.add(dir > 0 ? "is-exit-left" : dir < 0 ? "is-exit-right" : "is-fading");
+      setTimeout(applySlide, 120);
+    } else {
+      applySlide();
+    }
+  };
+
+  const stepGallery = (delta) => {
+    if (galleryItems.length <= 1) return;
+    galleryIdx = (galleryIdx + delta + galleryItems.length) % galleryItems.length;
+    renderGallerySlide(true, delta > 0 ? 1 : -1);
+  };
+
+  const collectGalleryForTrigger = (trigger) => {
+    const src = trigger.dataset.openCert;
+    const title = trigger.dataset.certName || "Pratinjau Dokumen";
+    if (!src) return { items: [], idx: 0 };
+
+    // 1. Desktop Split-Stage sticky preview -> collect active project's screenshot tabs
+    if (trigger.id === "workStageShot") {
+      const stageTabs = $$("#workStageTabs [data-shot-src]");
+      if (stageTabs.length > 1) {
+        const items = stageTabs.map((b) => ({ src: b.dataset.shotSrc, title: b.dataset.shotTitle || title }));
+        const idx = Math.max(0, items.findIndex((i) => i.src === src));
+        return { items, idx };
+      }
+    }
+
+    // 2. Inline project gallery -> collect its screenshot tabs
+    const projGallery = trigger.closest?.("[data-gallery]");
+    if (projGallery) {
+      const tabs = $$("[data-shot-src]", projGallery);
+      if (tabs.length > 1) {
+        const items = tabs.map((b) => ({ src: b.dataset.shotSrc, title: b.dataset.shotTitle || title }));
+        const idx = Math.max(0, items.findIndex((i) => i.src === src));
+        return { items, idx };
+      }
+    }
+
+    // 3. Experience photo group -> collect sibling photos
+    const expSlot = trigger.closest?.(".timeline-image-slot");
+    if (expSlot) {
+      const peers = $$(".timeline-image-item[data-open-cert]", expSlot);
+      if (peers.length > 1) {
+        const items = peers.map((el) => ({ src: el.dataset.openCert, title: el.dataset.certName || title }));
+        const idx = Math.max(0, peers.indexOf(trigger));
+        return { items, idx };
+      }
+    }
+
+    // 4. Certifications registry -> collect interactive scan rows
+    const certReg = trigger.closest?.(".cert-registry");
+    if (certReg) {
+      const peers = $$(".cert-row--interactive[data-open-cert]:not(.is-hidden)", certReg);
+      if (peers.length > 1) {
+        const items = peers.map((el) => ({ src: el.dataset.openCert, title: el.dataset.certName || title }));
+        const idx = Math.max(0, peers.indexOf(trigger));
+        return { items, idx };
+      }
+    }
+
+    return { items: [{ src, title }], idx: 0 };
+  };
+
+  const openCertModal = (triggerOrSrc, fallbackTitle) => {
+    if (!certModal || !certModalImg) return;
+    lastCertFocus = document.activeElement;
+    if (typeof triggerOrSrc === "string") {
+      galleryItems = [{ src: triggerOrSrc, title: fallbackTitle || "Pratinjau Dokumen" }];
+      galleryIdx = 0;
+    } else {
+      const collected = collectGalleryForTrigger(triggerOrSrc);
+      if (!collected.items.length) return;
+      galleryItems = collected.items;
+      galleryIdx = collected.idx;
+    }
+    renderGallerySlide(false);
     certModal.classList.add("is-open");
     certModal.setAttribute("aria-hidden", "false");
     document.body.classList.add("is-locked");
+    setTimeout(() => $("#certModalClose")?.focus(), 50);
   };
 
   const closeCertModal = () => {
     if (!certModal) return;
     certModal.classList.remove("is-open");
     certModal.setAttribute("aria-hidden", "true");
+    if (certModalImg) certModalImg.src = BLANK_IMG;
+    galleryItems = [];
+    galleryIdx = 0;
     if (!modal?.classList.contains("is-open")) {
       document.body.classList.remove("is-locked");
     }
+    lastCertFocus?.focus();
+    lastCertFocus = null;
   };
 
   $$("[data-open-cert]").forEach((card) => {
-    card.addEventListener("click", () => {
-      const src = card.dataset.openCert;
-      const title = card.dataset.certName;
-      if (src) openCertModal(src, title);
+    card.addEventListener("click", () => openCertModal(card));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openCertModal(card);
+      }
     });
   });
 
+  certModalPrev?.addEventListener("click", () => stepGallery(-1));
+  certModalNext?.addEventListener("click", () => stepGallery(1));
   $("#certModalClose")?.addEventListener("click", closeCertModal);
   $("#certModalBackdrop")?.addEventListener("click", closeCertModal);
 
   document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") return;
     if (certModal?.classList.contains("is-open")) {
-      closeCertModal();
+      if (e.key === "Escape") {
+        closeCertModal();
+        return;
+      }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepGallery(-1);
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepGallery(1);
+        return;
+      }
+      trapModalFocus(certModal, e);
       return;
     }
     if (modal?.classList.contains("is-open")) {
-      closeModal();
+      if (e.key === "Escape") {
+        closeModal();
+        return;
+      }
+      trapModalFocus(modal, e);
       return;
     }
-    if (mobileMenu?.classList.contains("is-open")) {
-      setMobileMenu(false);
+    if (e.key === "Escape" && mobileMenu?.classList.contains("is-open")) {
+      setMobileMenu(false, true);
     }
   });
 })();

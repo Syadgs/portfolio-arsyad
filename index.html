@@ -39,10 +39,13 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- LCP Hero Portrait Preload -->
+  <link rel="preload" as="image" href="assets/images/profile.png?v=hd2" fetchpriority="high" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=202611m" />
+  <link rel="stylesheet" href="css/style.css?v=202611ac" />
 
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
@@ -66,6 +69,7 @@
   </script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link" data-i18n="skipToMain">Lewati ke konten utama</a>
   <!-- Reading Progress Bar -->
   <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
 
@@ -120,12 +124,10 @@
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
 
-        <!-- Primary Vermilion CTA -->
-        <button type="button" class="nav__status" id="nav-cv" data-open-resume>
-          <span data-i18n="navCv">CV Terbaru</span>
-        </button>
+        <!-- Primary Accent CTA -->
+        <button type="button" class="nav__status" id="nav-cv" data-open-resume data-i18n="navCv">CV Terbaru</button>
 
-        <button class="nav__toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu">
+        <button type="button" class="nav__toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu">
           <span></span><span></span>
         </button>
       </div>
@@ -133,7 +135,7 @@
   </header>
 
   <!-- Mobile Drawer Menu -->
-  <div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <a href="#projects"><small>01</small><span data-i18n="navProjects">Proyek</span></a>
     <a href="#publications"><small>02</small><span data-i18n="navPubs">Publikasi</span></a>
     <a href="#experience"><small>03</small><span data-i18n="navExperience">Pengalaman</span></a>
@@ -147,7 +149,21 @@
     </div>
   </div>
 
-  <main>
+  <!-- Scroll-Activated Dot-Matrix Ambient Video Backdrop (Projects -> Footer) -->
+  <div class="ambient-matrix" id="ambientMatrix" aria-hidden="true">
+    <video
+      class="ambient-matrix__video"
+      id="ambientMatrixVideo"
+      muted
+      loop
+      playsinline
+      preload="none"
+      data-src="assets/videos/4990231-hd_1920_1080_30fps.mp4"
+    ></video>
+    <div class="ambient-matrix__veil"></div>
+  </div>
+
+  <main id="main-content">
     <!-- ============ HERO SECTION (Full-Bleed Interactive Fluid Ink Behind Typography) ============ -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
       <canvas id="heroFluidCanvas" class="hero__fluid" aria-hidden="true"></canvas>
@@ -170,10 +186,10 @@
               <div class="hero__cta">
                 <a href="#projects" class="btn btn--primary" id="cta-projects">
                   <span data-i18n="btnProjects">Lihat Proyek</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
                 </a>
                 <button type="button" class="btn btn--ghost" id="cta-resume" data-open-resume>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
                   <span data-i18n="btnResume">Lihat CV Terbaru</span>
                 </button>
               </div>
@@ -187,8 +203,8 @@
 
           <!-- Right: Crisp, Compact Static Portrait -->
           <aside class="hero__aside">
-            <figure class="hero-portrait">
-              <img src="assets/images/profile.png?v=hd" onerror="this.onerror=null;this.src='assets/images/profile.jpg?v=hd'" alt="Foto Arsyad Grant Saputro" width="1016" height="1270" fetchpriority="high" />
+            <figure class="hero-portrait" id="heroPortrait">
+              <img src="assets/images/profile.png?v=hd2" onerror="this.onerror=null;this.src='assets/images/profile.jpg?v=hd'" alt="Foto Arsyad Grant Saputro" width="600" height="750" fetchpriority="high" />
             </figure>
             <div class="hero-portrait__links">
               <a href="https://linkedin.com/in/arsyadgrants" target="_blank" rel="noopener me">LinkedIn</a>
@@ -202,22 +218,82 @@
       </div>
     </section>
 
-    <!-- ============ MANIFESTO BAND (Signature Vermilion Contrast) ============ -->
+    <!-- ============ MANIFESTO BAND + INTERACTIVE EDITORIAL METHOD LEDGER ============ -->
     <section class="section manifesto" id="about" aria-labelledby="about-title">
       <div class="container">
-        <span class="section-badge reveal" data-i18n="aboutBadge">Tentang</span>
-        <h2 class="visually-hidden" id="about-title" data-i18n="aboutBadge">Tentang</h2>
-        <p class="manifesto__text reveal" data-i18n="aboutText">
-          Saya membangun perangkat lunak yang menjembatani data dan orang yang memakainya — dari sensor kualitas air di keramba, buku kas warga RW, sampai alur ERP perusahaan. Fokus saya sederhana: memahami kebutuhan dengan benar, merapikan datanya, lalu memastikan sistemnya benar-benar dipakai.
-        </p>
+        <div class="manifesto__grid">
+          <div class="manifesto__copy">
+            <h2 class="manifesto__label reveal" id="about-title" data-i18n="aboutBadge">Tentang</h2>
+            <p class="manifesto__text reveal" data-i18n="aboutText">
+              Saya membangun perangkat lunak yang menjembatani data dan orang yang memakainya — dari sensor kualitas air di keramba, buku kas warga RW, sampai alur ERP perusahaan. Fokus saya sederhana: memahami kebutuhan dengan benar, merapikan datanya, lalu memastikan sistemnya benar-benar dipakai.
+            </p>
+          </div>
+
+          <div class="manifesto__ledger reveal" id="methodLedger">
+            <div class="method-list" role="tablist" aria-label="Cara kerja rekayasa perangkat lunak">
+              <span class="method-rail" id="methodRail" aria-hidden="true"></span>
+
+              <button type="button" class="method-step is-active" role="tab" id="methodTab0" aria-selected="true" aria-controls="methodReadout" data-method-idx="0">
+                <span class="method-step__num">01</span>
+                <span class="method-step__title" data-i18n="methodStep1Title">Pahami kebutuhan di lapangan</span>
+                <span class="method-step__arrow" aria-hidden="true">→</span>
+              </button>
+
+              <button type="button" class="method-step" role="tab" id="methodTab1" aria-selected="false" aria-controls="methodReadout" data-method-idx="1">
+                <span class="method-step__num">02</span>
+                <span class="method-step__title" data-i18n="methodStep2Title">Rapikan struktur &amp; alur datanya</span>
+                <span class="method-step__arrow" aria-hidden="true">→</span>
+              </button>
+
+              <button type="button" class="method-step" role="tab" id="methodTab2" aria-selected="false" aria-controls="methodReadout" data-method-idx="2">
+                <span class="method-step__num">03</span>
+                <span class="method-step__title" data-i18n="methodStep3Title">Pastikan sistem benar-benar dipakai</span>
+                <span class="method-step__arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <div class="method-readout" id="methodReadout" role="tabpanel" aria-labelledby="methodTab0">
+              <p class="method-readout__desc" id="methodDesc" data-i18n="methodStep1Desc">
+                Pemodelan kebutuhan lewat ICONIX Process (10 use cases, SRS, UML) dan wawancara langsung dengan pengguna—mulai dari warga RW 08 hingga pembudidaya ikan.
+              </p>
+              <div class="method-readout__foot">
+                <span class="method-readout__tag" id="methodTag" data-i18n="methodStep1Tag">ICONIX · SRS &amp; UML · Field Survey</span>
+                <a href="#projects" class="method-readout__link" id="methodLink" data-i18n="methodProofLink">Lihat bukti proyek ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ============ 01 · FEATURED PROJECTS (Adham Dannaway Wide Row + Sticky Stack) ============ -->
+    <!-- ============ KINETIC STACK & CREDENTIALS TICKER ============ -->
+    <div class="kinetic-band" aria-hidden="true">
+      <div class="kinetic-band__track" id="kineticTrack">
+        <div class="kinetic-band__group">
+          <span class="kinetic-band__item">PYTHON</span><span class="kinetic-band__sep">◆</span>
+          <span class="kinetic-band__item">SQL &amp; POSTGRESQL</span><span class="kinetic-band__sep">◆</span>
+          <span class="kinetic-band__item">LARAVEL &amp; REACT</span><span class="kinetic-band__sep">◆</span>
+          <span class="kinetic-band__item">NEXT.JS &amp; TYPESCRIPT</span><span class="kinetic-band__sep">◆</span>
+          <span class="kinetic-band__item">POWER BI &amp; ARCGIS</span><span class="kinetic-band__sep">◆</span>
+          <span class="kinetic-band__item">ICOMB 2026 MALAYSIA</span><span class="kinetic-band__sep">◆</span>
+          <span class="kinetic-band__item">CUM LAUDE UNDIP · GPA 3.55</span><span class="kinetic-band__sep">◆</span>
+        </div>
+        <div class="kinetic-band__group">
+          <span class="kinetic-band__item">PYTHON</span><span class="kinetic-band__sep">◆</span>
+          <span class="kinetic-band__item">SQL &amp; POSTGRESQL</span><span class="kinetic-band__sep">◆</span>
+          <span class="kinetic-band__item">LARAVEL &amp; REACT</span><span class="kinetic-band__sep">◆</span>
+          <span class="kinetic-band__item">NEXT.JS &amp; TYPESCRIPT</span><span class="kinetic-band__sep">◆</span>
+          <span class="kinetic-band__item">POWER BI &amp; ARCGIS</span><span class="kinetic-band__sep">◆</span>
+          <span class="kinetic-band__item">ICOMB 2026 MALAYSIA</span><span class="kinetic-band__sep">◆</span>
+          <span class="kinetic-band__item">CUM LAUDE UNDIP · GPA 3.55</span><span class="kinetic-band__sep">◆</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 01 · FEATURED PROJECTS (Interactive Desktop Split-Stage) ============ -->
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container">
         <header class="sec-head reveal">
-          <span class="section-badge" data-i18n="secProjectsBadge">01 · Karya Terpilih</span>
           <h2 class="sec-title" id="projects-title">
             <span data-i18n="secProjectsTitlePre">Proyek</span>
             <em data-i18n="secProjectsTitleEm">Utama</em>
@@ -227,18 +303,42 @@
           </p>
         </header>
 
-        <div class="stack">
-          <!-- Project 1: AquaLife -->
-          <article class="project-card stack__card" id="project-aqualife">
-            <div class="project-card__top">
-              <span class="project-card__index">01 / AQUALIFE</span>
-              <div class="project-card__tags">
-                <span class="badge badge--subtle" data-i18n="aquaBadge1">Skripsi S1 · Cum Laude</span>
-                <span class="badge badge--subtle" data-i18n="aquaBadge2">Decision Support &amp; EWS</span>
+        <div class="work-stage" id="workStage">
+          <!-- Left Sticky Interactive Preview Stage (Desktop >= 1024px) -->
+          <div class="work-stage__sticky" id="workStageSticky" aria-live="polite">
+            <div class="work-stage__bar">
+              <div>
+                <span class="work-stage__counter" id="workStageCounter">01 / 03</span>
+                <div class="work-stage__active-name" id="workStageName">AquaLife</div>
+              </div>
+              <div class="work-stage__dots" role="tablist" aria-label="Pilih proyek unggulan">
+                <button type="button" class="work-stage__dot is-active" data-stage-jump="0" aria-label="AquaLife" aria-selected="true"></button>
+                <button type="button" class="work-stage__dot" data-stage-jump="1" aria-label="RWPay" aria-selected="false"></button>
+                <button type="button" class="work-stage__dot" data-stage-jump="2" aria-label="Homecare Kalisari" aria-selected="false"></button>
               </div>
             </div>
 
-            <div class="project-card__body">
+            <div class="project-shot" id="workStageShot" data-open-cert="assets/images/projects/aqualife-calc.png" data-cert-name="AquaLife — Hitung Kualitas Air (WSM)" role="button" tabindex="0" aria-label="AquaLife — Hitung Kualitas Air (WSM)">
+              <img id="workStageImg" src="assets/images/projects/aqualife-calc.png" alt="Tampilan Hitung Kualitas Air AquaLife" width="1600" height="900" decoding="async" />
+              <span class="project-shot__hint" data-i18n="previewZoomHint">Klik gambar untuk perbesar ↗</span>
+            </div>
+
+            <div class="preview-tabs preview-tabs--shots" id="workStageTabs" role="group" aria-label="Pilih screenshot proyek aktif"></div>
+            <ul class="preview-list" id="workStageList"></ul>
+          </div>
+
+          <!-- Right Scrollable Project Narrative Chapters -->
+          <div class="work-stage__chapters">
+            <!-- Project 1: AquaLife -->
+            <article class="work-chapter is-active" id="project-aqualife" data-stage-index="0" data-stage-title="AquaLife">
+              <div class="project-card__top" style="padding:0 0 14px;background:transparent;margin-bottom:16px;">
+                <span class="project-card__index">01 / AQUALIFE</span>
+                <div class="project-card__tags">
+                  <span class="badge badge--subtle" data-i18n="aquaBadge1">Skripsi S1 · Cum Laude</span>
+                  <span class="badge badge--subtle" data-i18n="aquaBadge2">Decision Support &amp; EWS</span>
+                </div>
+              </div>
+
               <div class="project-card__main">
                 <h3 class="project-card__title">AquaLife</h3>
                 <p class="project-card__sub" data-i18n="aquaSub">Penilaian Kualitas Air &amp; Early Warning System Akuakultur</p>
@@ -269,18 +369,18 @@
                 </div>
               </div>
 
-              <!-- Interface Preview Frame (Real Screenshots) -->
-              <div class="project-preview" data-preview="aqualife" data-gallery="aqualife" aria-label="Pratinjau antarmuka AquaLife">
+              <!-- Mobile/Tablet Inline Preview & Desktop Data Source -->
+              <div class="work-chapter__mobile-preview project-preview" data-preview="aqualife" data-gallery="aqualife" aria-label="Pratinjau antarmuka AquaLife">
                 <div class="preview-body">
-                  <div class="project-shot" id="aquaShotBtn" data-gallery-btn data-open-cert="assets/images/projects/aqualife-calc.png" data-cert-name="AquaLife — Hitung Kualitas Air (WSM)" role="button" tabindex="0">
-                    <img id="aquaShotImg" data-gallery-img src="assets/images/projects/aqualife-calc.png" alt="Tampilan Hitung Kualitas Air AquaLife" width="1600" height="900" decoding="async" />
+                  <div class="project-shot" id="aquaShotBtn" data-gallery-btn data-open-cert="assets/images/projects/aqualife-calc.png" data-cert-name="AquaLife — Hitung Kualitas Air (WSM)" role="button" tabindex="0" aria-label="AquaLife — Hitung Kualitas Air (WSM)">
+                    <img id="aquaShotImg" data-gallery-img src="assets/images/projects/aqualife-calc.png" alt="Tampilan Hitung Kualitas Air AquaLife" width="1600" height="900" loading="lazy" decoding="async" />
                     <span class="project-shot__hint" data-i18n="previewZoomHint">Klik gambar untuk perbesar ↗</span>
                   </div>
 
                   <div class="preview-tabs preview-tabs--shots" role="group" aria-label="Pilih screenshot AquaLife">
-                    <button type="button" class="preview-tab is-active" data-shot-src="assets/images/projects/aqualife-calc.png" data-shot-title="AquaLife — Hitung Kualitas Air (WSM)" data-shot-fit="cover">Perhitungan</button>
-                    <button type="button" class="preview-tab" data-shot-src="assets/images/projects/aqualife-landing.png" data-shot-title="AquaLife — Halaman Utama &amp; Keramba IMTA" data-shot-fit="cover">Landing</button>
-                    <button type="button" class="preview-tab" data-shot-src="assets/images/projects/aqualife-admin.png" data-shot-title="AquaLife — Kelola Pengguna &amp; RBAC" data-shot-fit="cover">Admin RBAC</button>
+                    <button type="button" class="preview-tab is-active" aria-pressed="true" data-i18n="aquaTab1" data-shot-src="assets/images/projects/aqualife-calc.png" data-shot-title="AquaLife — Hitung Kualitas Air (WSM)" data-shot-fit="cover">Perhitungan</button>
+                    <button type="button" class="preview-tab" aria-pressed="false" data-i18n="aquaTab2" data-shot-src="assets/images/projects/aqualife-landing.jpg" data-shot-title="AquaLife — Halaman Utama &amp; Keramba IMTA" data-shot-fit="cover">Landing</button>
+                    <button type="button" class="preview-tab" aria-pressed="false" data-i18n="aquaTab3" data-shot-src="assets/images/projects/aqualife-admin.png" data-shot-title="AquaLife — Kelola Pengguna &amp; RBAC" data-shot-fit="cover">Admin RBAC</button>
                   </div>
 
                   <ul class="preview-list">
@@ -290,20 +390,18 @@
                   </ul>
                 </div>
               </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 2: RWPay -->
-          <article class="project-card stack__card" id="project-rwpay">
-            <div class="project-card__top">
-              <span class="project-card__index">02 / RWPAY</span>
-              <div class="project-card__tags">
-                <span class="badge badge--subtle" data-i18n="rwBadge1">KKN-T UNDIP · Sambiroto</span>
-                <span class="badge badge--subtle" data-i18n="rwBadge2">Civic Finance</span>
+            <!-- Project 2: RWPay -->
+            <article class="work-chapter" id="project-rwpay" data-stage-index="1" data-stage-title="RWPay">
+              <div class="project-card__top" style="padding:0 0 14px;background:transparent;margin-bottom:16px;">
+                <span class="project-card__index">02 / RWPAY</span>
+                <div class="project-card__tags">
+                  <span class="badge badge--subtle" data-i18n="rwBadge1">KKN-T UNDIP · Sambiroto</span>
+                  <span class="badge badge--subtle" data-i18n="rwBadge2">Civic Finance</span>
+                </div>
               </div>
-            </div>
 
-            <div class="project-card__body">
               <div class="project-card__main">
                 <h3 class="project-card__title">RWPay</h3>
                 <p class="project-card__sub" data-i18n="rwSub">Digitalisasi Administrasi Iuran Kas Warga RW 08 Sambiroto</p>
@@ -333,17 +431,17 @@
                 </div>
               </div>
 
-              <div class="project-preview" data-preview="rwpay" data-gallery="rwpay" aria-label="Pratinjau antarmuka RWPay">
+              <div class="work-chapter__mobile-preview project-preview" data-preview="rwpay" data-gallery="rwpay" aria-label="Pratinjau antarmuka RWPay">
                 <div class="preview-body">
-                  <div class="project-shot" data-gallery-btn data-open-cert="assets/images/projects/rwpay-dashboard.png" data-cert-name="RWPay — Dashboard Ringkasan Kas &amp; Tunggakan" role="button" tabindex="0">
-                    <img data-gallery-img src="assets/images/projects/rwpay-dashboard.png" alt="Tampilan Dashboard RWPay RW 08 Sambiroto" width="1600" height="900" decoding="async" />
+                  <div class="project-shot" data-gallery-btn data-open-cert="assets/images/projects/rwpay-dashboard.png" data-cert-name="RWPay — Dashboard Ringkasan Kas &amp; Tunggakan" role="button" tabindex="0" aria-label="RWPay — Dashboard Ringkasan Kas &amp; Tunggakan">
+                    <img data-gallery-img src="assets/images/projects/rwpay-dashboard.png" alt="Tampilan Dashboard RWPay RW 08 Sambiroto" width="1600" height="900" loading="lazy" decoding="async" />
                     <span class="project-shot__hint" data-i18n="previewZoomHint">Klik gambar untuk perbesar ↗</span>
                   </div>
 
                   <div class="preview-tabs preview-tabs--shots" role="group" aria-label="Pilih screenshot RWPay">
-                    <button type="button" class="preview-tab is-active" data-shot-src="assets/images/projects/rwpay-dashboard.png" data-shot-title="RWPay — Dashboard Ringkasan Kas &amp; Tunggakan" data-shot-fit="cover">Dashboard</button>
-                    <button type="button" class="preview-tab" data-shot-src="assets/images/projects/rwpay-landing.png" data-shot-title="RWPay — Halaman Utama RW 08 Sambiroto" data-shot-fit="cover">Landing</button>
-                    <button type="button" class="preview-tab" data-shot-src="assets/images/projects/rwpay-report.png" data-shot-title="RWPay — Ekspor Laporan Keuangan Bulanan" data-shot-fit="contain">Laporan PDF</button>
+                    <button type="button" class="preview-tab is-active" aria-pressed="true" data-i18n="rwTab1" data-shot-src="assets/images/projects/rwpay-dashboard.png" data-shot-title="RWPay — Dashboard Ringkasan Kas &amp; Tunggakan" data-shot-fit="cover">Dashboard</button>
+                    <button type="button" class="preview-tab" aria-pressed="false" data-i18n="rwTab2" data-shot-src="assets/images/projects/rwpay-landing.png" data-shot-title="RWPay — Halaman Utama RW 08 Sambiroto" data-shot-fit="cover">Landing</button>
+                    <button type="button" class="preview-tab" aria-pressed="false" data-i18n="rwTab3" data-shot-src="assets/images/projects/rwpay-report.png" data-shot-title="RWPay — Ekspor Laporan Keuangan Bulanan" data-shot-fit="contain">Laporan PDF</button>
                   </div>
 
                   <ul class="preview-list">
@@ -353,20 +451,18 @@
                   </ul>
                 </div>
               </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 3: Klinik Pratama Kalisari Healthcare (Homecare Kalisari) -->
-          <article class="project-card stack__card" id="project-kalisari">
-            <div class="project-card__top">
-              <span class="project-card__index">03 / KALISARI HEALTHCARE</span>
-              <div class="project-card__tags">
-                <span class="badge badge--subtle" data-i18n="kalisariBadge1">Magang · Healthcare</span>
-                <span class="badge badge--subtle" data-i18n="kalisariBadge2">Booking &amp; Klinik</span>
+            <!-- Project 3: Klinik Pratama Kalisari Healthcare (Homecare Kalisari) -->
+            <article class="work-chapter" id="project-kalisari" data-stage-index="2" data-stage-title="Homecare Kalisari">
+              <div class="project-card__top" style="padding:0 0 14px;background:transparent;margin-bottom:16px;">
+                <span class="project-card__index">03 / KALISARI HEALTHCARE</span>
+                <div class="project-card__tags">
+                  <span class="badge badge--subtle" data-i18n="kalisariBadge1">Magang · Healthcare</span>
+                  <span class="badge badge--subtle" data-i18n="kalisariBadge2">Booking &amp; Klinik</span>
+                </div>
               </div>
-            </div>
 
-            <div class="project-card__body">
               <div class="project-card__main">
                 <h3 class="project-card__title" data-i18n="kalisariTitle">Homecare Kalisari</h3>
                 <p class="project-card__sub" data-i18n="kalisariSub">Sistem Informasi Layanan Kesehatan &amp; Reservasi Pasien</p>
@@ -397,18 +493,18 @@
                 </div>
               </div>
 
-              <div class="project-preview" data-preview="kalisari" data-gallery="kalisari" aria-label="Pratinjau antarmuka Homecare Kalisari">
+              <div class="work-chapter__mobile-preview project-preview" data-preview="kalisari" data-gallery="kalisari" aria-label="Pratinjau antarmuka Homecare Kalisari">
                 <div class="preview-body">
-                  <div class="project-shot" data-gallery-btn data-open-cert="assets/images/projects/kalisari-dashboard.png" data-cert-name="Klinik Kalisari — Dashboard Analitik &amp; Rating Dokter" role="button" tabindex="0">
-                    <img data-gallery-img src="assets/images/projects/kalisari-dashboard.png" alt="Dashboard Analitik Klinik Pratama Kalisari Healthcare" width="1600" height="900" decoding="async" />
+                  <div class="project-shot" data-gallery-btn data-open-cert="assets/images/projects/kalisari-dashboard.png" data-cert-name="Klinik Kalisari — Dashboard Analitik &amp; Rating Dokter" role="button" tabindex="0" aria-label="Klinik Kalisari — Dashboard Analitik &amp; Rating Dokter">
+                    <img data-gallery-img src="assets/images/projects/kalisari-dashboard.png" alt="Dashboard Analitik Klinik Pratama Kalisari Healthcare" width="1600" height="900" loading="lazy" decoding="async" />
                     <span class="project-shot__hint" data-i18n="previewZoomHint">Klik gambar untuk perbesar ↗</span>
                   </div>
 
                   <div class="preview-tabs preview-tabs--shots" role="group" aria-label="Pilih screenshot Homecare Kalisari">
-                    <button type="button" class="preview-tab is-active" data-shot-src="assets/images/projects/kalisari-dashboard.png" data-shot-title="Klinik Kalisari — Dashboard Analitik &amp; Rating Dokter" data-shot-fit="cover">Dashboard</button>
-                    <button type="button" class="preview-tab" data-shot-src="assets/images/projects/kalisari-landing.png" data-shot-title="Klinik Kalisari — Beranda &amp; Daftar Layanan" data-shot-fit="cover">Beranda</button>
-                    <button type="button" class="preview-tab" data-shot-src="assets/images/projects/kalisari-regist.png" data-shot-title="Klinik Kalisari — Formulir Pendaftaran Pasien Baru" data-shot-fit="contain">Pendaftaran</button>
-                    <button type="button" class="preview-tab" data-shot-src="assets/images/projects/kalisari-location.png" data-shot-title="Klinik Kalisari — Layanan Homecare &amp; Lokasi Peta" data-shot-fit="contain">Homecare &amp; Lokasi</button>
+                    <button type="button" class="preview-tab is-active" aria-pressed="true" data-i18n="kalisariTab1" data-shot-src="assets/images/projects/kalisari-dashboard.png" data-shot-title="Klinik Kalisari — Dashboard Analitik &amp; Rating Dokter" data-shot-fit="cover">Dashboard</button>
+                    <button type="button" class="preview-tab" aria-pressed="false" data-i18n="kalisariTab2" data-shot-src="assets/images/projects/kalisari-landing.png" data-shot-title="Klinik Kalisari — Beranda &amp; Daftar Layanan" data-shot-fit="cover">Beranda</button>
+                    <button type="button" class="preview-tab" aria-pressed="false" data-i18n="kalisariTab3" data-shot-src="assets/images/projects/kalisari-regist.png" data-shot-title="Klinik Kalisari — Formulir Pendaftaran Pasien Baru" data-shot-fit="contain">Pendaftaran</button>
+                    <button type="button" class="preview-tab" aria-pressed="false" data-i18n="kalisariTab4" data-shot-src="assets/images/projects/kalisari-location.png" data-shot-title="Klinik Kalisari — Layanan Homecare &amp; Lokasi Peta" data-shot-fit="contain">Homecare &amp; Lokasi</button>
                   </div>
 
                   <ul class="preview-list">
@@ -418,8 +514,8 @@
                   </ul>
                 </div>
               </div>
-            </div>
-          </article>
+            </article>
+          </div>
         </div>
 
         <!-- Other CV & Field Projects (Standard 2x2 Grid) -->
@@ -488,6 +584,13 @@
             </div>
           </article>
         </div>
+        <div class="work-archive-bar reveal">
+          <p data-i18n="workArchivePrompt">Ingin menjelajahi seluruh <strong>7 proyek &amp; studi kasus teknis</strong> dengan filter kategori?</p>
+          <a href="work.html" class="btn btn--primary">
+            <span data-i18n="workArchiveBtn">Buka Arsip Proyek (7)</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -495,7 +598,6 @@
     <section class="section" id="publications" aria-labelledby="publications-title">
       <div class="container">
         <header class="sec-head reveal">
-          <span class="section-badge" data-i18n="secPubsBadge">02 · Publikasi &amp; Liputan</span>
           <h2 class="sec-title" id="publications-title">
             <span data-i18n="secPubsTitlePre">Publikasi &amp;</span>
             <em data-i18n="secPubsTitleEm">Pencapaian</em>
@@ -505,51 +607,36 @@
           </p>
         </header>
 
-        <!-- Featured Publication 1: iCoMB 2026 -->
-        <article class="project-card pub-card reveal" id="pub-icomb-2026">
-          <div class="project-card__top">
-            <span class="project-card__index">PUBLICATION 01 · iCoMB 2026</span>
-            <div class="project-card__tags">
-              <span class="badge badge--subtle" data-i18n="pub1Badge1">International Conference</span>
-              <span class="badge badge--subtle" data-i18n="pub1Badge2">IoT Smart Biomonitoring</span>
-            </div>
-          </div>
-
-          <div class="project-card__body">
-            <div class="project-card__main">
-              <h3 class="project-card__title" data-i18n="pub1Title">Aqualife-EWS-A2SWJ: Smart Biomonitoring &amp; Decision-Support Platform</h3>
-              <p class="project-card__sub" data-i18n="pub1EventSub">International Conference on Marine Biodiversity (iCoMB 2026), Malaysia · September 2026</p>
-              <p class="project-card__summary" data-i18n="pub1Desc">
+        <div class="pub-list">
+          <!-- Featured Publication 1: iCoMB 2026 -->
+          <article class="pub-entry reveal" id="pub-icomb-2026">
+            <div class="pub-entry__main">
+              <div class="pub-entry__meta">
+                <span class="pub-entry__kicker">01 · iCoMB 2026</span>
+                <span class="badge badge--subtle" data-i18n="pub1Badge1">International Conference</span>
+                <span class="badge badge--subtle" data-i18n="pub1Badge2">IoT Smart Biomonitoring</span>
+              </div>
+              <h3 class="pub-entry__title" data-i18n="pub1Title">Aqualife-EWS-A2SWJ: Smart Biomonitoring &amp; Decision-Support Platform</h3>
+              <p class="pub-entry__venue" data-i18n="pub1EventSub">International Conference on Marine Biodiversity (iCoMB 2026), Malaysia · September 2026</p>
+              <p class="pub-entry__desc" data-i18n="pub1Desc">
                 Turut mengembangkan platform web Early Warning System (EWS) dan Decision Support System (algoritma WSM &amp; SAW) yang terintegrasi dengan sensor IoT smart biomonitoring untuk akuakultur laut berkelanjutan (IMTA). Dipresentasikan pada konferensi internasional iCoMB 2026 di Malaysia.
               </p>
-
-              <div class="project-card__foot chips">
-                <span class="chip">International Conference</span>
-                <span class="chip">IoT Smart Biomonitoring</span>
-                <span class="chip">WSM &amp; SAW</span>
-                <span class="chip">Laravel</span>
-                <span class="chip">React</span>
-              </div>
-
-              <div class="pub-card__actions">
+              <div class="pub-entry__foot">
+                <div class="chips">
+                  <span class="chip">IoT Smart Biomonitoring</span>
+                  <span class="chip">WSM &amp; SAW</span>
+                  <span class="chip">Laravel</span>
+                  <span class="chip">React</span>
+                </div>
                 <a href="https://jatengdaily.com/2026/undip-perkuat-riset-akuakultur-berkelanjutan-prof-sapto-paparkan-smart-biomonitoring-di-icomb-2026/" target="_blank" rel="noopener noreferrer" class="btn btn--primary" id="pub1-media-btn">
                   <span data-i18n="pub1BtnMedia">Baca Liputan JatengDaily</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
                 </a>
               </div>
             </div>
 
-            <div class="project-card__details">
-              <h4 class="project-card__specs-head" data-i18n="pub1SpecsHead">Rincian Publikasi &amp; Tim Riset</h4>
+            <aside class="pub-entry__aside">
               <dl class="project-facts">
-                <div class="fact-row">
-                  <dt data-i18n="pub1EventLabel">Konferensi</dt>
-                  <dd data-i18n="pub1EventVal"><b>International Conference on Marine Biodiversity (iCoMB 2026)</b>, Malaysia</dd>
-                </div>
-                <div class="fact-row">
-                  <dt data-i18n="pub1DateLabel">Tanggal</dt>
-                  <dd data-i18n="pub1DateVal">September 2026</dd>
-                </div>
                 <div class="fact-row">
                   <dt data-i18n="pub1RoleLabel">Peran</dt>
                   <dd data-i18n="pub1RoleVal"><b>Software Co-Developer &amp; Co-Author</b> (Ce-MEBSA UNDIP Research Team)</dd>
@@ -561,55 +648,38 @@
                   </dd>
                 </div>
               </dl>
-            </div>
-          </div>
-        </article>
+            </aside>
+          </article>
 
-        <!-- Featured Publication 2: Kompasiana KKN-T Tim 145 UNDIP 2025 -->
-        <article class="project-card pub-card reveal" id="pub-kkn-2025">
-          <div class="project-card__top">
-            <span class="project-card__index">PUBLICATION 02 · KKN-T UNDIP 2025</span>
-            <div class="project-card__tags">
-              <span class="badge badge--subtle" data-i18n="pub2Badge1">Media Coverage</span>
-              <span class="badge badge--subtle" data-i18n="pub2Badge2">Community Digitalization</span>
-            </div>
-          </div>
-
-          <div class="project-card__body">
-            <div class="project-card__main">
-              <h3 class="project-card__title" data-i18n="pub2Title">Digitalisasi Administrasi &amp; Pembukuan Kas Warga RW 08 Kelurahan Sambiroto (RWPay)</h3>
-              <p class="project-card__sub" data-i18n="pub2EventSub">Kompasiana · Tim 145 KKN-T Universitas Diponegoro · Agustus 2025</p>
-              <p class="project-card__summary" data-i18n="pub2Desc">
+          <!-- Featured Publication 2: Kompasiana KKN-T Tim 145 UNDIP 2025 -->
+          <article class="pub-entry reveal" id="pub-kkn-2025">
+            <div class="pub-entry__main">
+              <div class="pub-entry__meta">
+                <span class="pub-entry__kicker">02 · KKN-T UNDIP 2025</span>
+                <span class="badge badge--subtle" data-i18n="pub2Badge1">Media Coverage</span>
+                <span class="badge badge--subtle" data-i18n="pub2Badge2">Community Digitalization</span>
+              </div>
+              <h3 class="pub-entry__title" data-i18n="pub2Title">Digitalisasi Administrasi &amp; Pembukuan Kas Warga RW 08 Kelurahan Sambiroto (RWPay)</h3>
+              <p class="pub-entry__venue" data-i18n="pub2EventSub">Kompasiana · Tim 145 KKN-T Universitas Diponegoro · Agustus 2025</p>
+              <p class="pub-entry__desc" data-i18n="pub2Desc">
                 Liputan program pengabdian masyarakat mengenai pengembangan dan penerapan website digitalisasi administrasi serta pembukuan iuran kas warga (RWPay) di RW 08 Kelurahan Sambiroto, Semarang — menggantikan buku kas manual dengan sistem terpusat yang transparan.
               </p>
-
-              <div class="project-card__foot chips">
-                <span class="chip">Kompasiana</span>
-                <span class="chip">KKN-T UNDIP</span>
-                <span class="chip">Next.js</span>
-                <span class="chip">TypeScript</span>
-                <span class="chip">PostgreSQL</span>
-              </div>
-
-              <div class="pub-card__actions">
+              <div class="pub-entry__foot">
+                <div class="chips">
+                  <span class="chip">Kompasiana</span>
+                  <span class="chip">Next.js</span>
+                  <span class="chip">TypeScript</span>
+                  <span class="chip">PostgreSQL</span>
+                </div>
                 <a href="https://www.kompasiana.com/dhanisajuliaputri/6898ba4634777c30ee16a595/tim-145-kkn-t-undip-2025-hadirkan-website-untuk-digitalisasi-administrasi-di-rw-08-kelurahan-sambiroto" target="_blank" rel="noopener noreferrer" class="btn btn--primary" id="pub2-media-btn">
                   <span data-i18n="pub2BtnMedia">Baca Artikel Kompasiana</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
                 </a>
               </div>
             </div>
 
-            <div class="project-card__details">
-              <h4 class="project-card__specs-head" data-i18n="pub2SpecsHead">Rincian Liputan &amp; Implementasi</h4>
+            <aside class="pub-entry__aside">
               <dl class="project-facts">
-                <div class="fact-row">
-                  <dt data-i18n="pub2PubLabel">Media</dt>
-                  <dd data-i18n="pub2PubVal"><b>Kompasiana</b> — Liputan Program KKN-T Tim 145 UNDIP 2025</dd>
-                </div>
-                <div class="fact-row">
-                  <dt data-i18n="pub2DateLabel">Tanggal</dt>
-                  <dd data-i18n="pub2DateVal">Agustus 2025</dd>
-                </div>
                 <div class="fact-row">
                   <dt data-i18n="pub2RoleLabel">Peran</dt>
                   <dd data-i18n="pub2RoleVal"><b>Full-Stack Web Developer</b> (Pengembang Sistem RWPay)</dd>
@@ -619,9 +689,9 @@
                   <dd data-i18n="pub2LocVal">Pengurus &amp; Warga <b>RW 08 Kelurahan Sambiroto</b>, Semarang</dd>
                 </div>
               </dl>
-            </div>
-          </div>
-        </article>
+            </aside>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -629,7 +699,6 @@
     <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="container">
         <header class="sec-head reveal">
-          <span class="section-badge" data-i18n="secExpBadge">03 · Pengalaman &amp; Pendidikan</span>
           <h2 class="sec-title" id="experience-title">
             <span data-i18n="secExpTitlePre">Pengalaman</span>
             <em data-i18n="secExpTitleEm">Kerja</em>
@@ -671,17 +740,17 @@
                 </div>
               </div>
               <div class="timeline-image-slot timeline-image-slot--quad">
-                <div class="timeline-image-item" data-open-cert="assets/images/experience/cemebsa.jpg?v=3" data-cert-name="CE-MEBSA UNDIP — Instalasi Sensor Kualitas Air IoT">
-                  <img src="assets/images/experience/cemebsa.jpg?v=3" alt="Instalasi Sensor Kualitas Air IoT — CE-MEBSA UNDIP" style="object-position: center 60%" loading="lazy" />
+                <div class="timeline-image-item" role="button" tabindex="0" aria-label="CE-MEBSA UNDIP — Instalasi Sensor Kualitas Air IoT" data-open-cert="assets/images/experience/cemebsa.jpg?v=3" data-cert-name="CE-MEBSA UNDIP — Instalasi Sensor Kualitas Air IoT">
+                  <img src="assets/images/experience/cemebsa.jpg?v=3" alt="Instalasi Sensor Kualitas Air IoT — CE-MEBSA UNDIP" style="object-position: center 60%" loading="lazy" decoding="async" />
                 </div>
-                <div class="timeline-image-item" data-open-cert="assets/images/experience/cemebsa-2.png?v=3" data-cert-name="CE-MEBSA UNDIP — Dashboard Monitoring Smart Biomonitoring">
-                  <img src="assets/images/experience/cemebsa-2.png?v=3" alt="Dashboard Monitoring IoT — CE-MEBSA UNDIP" style="object-position: center top" loading="lazy" />
+                <div class="timeline-image-item" role="button" tabindex="0" aria-label="CE-MEBSA UNDIP — Dashboard Monitoring Smart Biomonitoring" data-open-cert="assets/images/experience/cemebsa-2.jpg?v=4" data-cert-name="CE-MEBSA UNDIP — Dashboard Monitoring Smart Biomonitoring">
+                  <img src="assets/images/experience/cemebsa-2.jpg?v=4" alt="Dashboard Monitoring IoT — CE-MEBSA UNDIP" style="object-position: center top" loading="lazy" decoding="async" />
                 </div>
-                <div class="timeline-image-item" data-open-cert="assets/images/experience/cemebsa-3.webp?v=3" data-cert-name="CE-MEBSA UNDIP — Dokumentasi Riset Lapangan 1">
-                  <img src="assets/images/experience/cemebsa-3.webp?v=3" alt="Dokumentasi Riset Lapangan CE-MEBSA UNDIP 1" style="object-position: center 45%" loading="lazy" />
+                <div class="timeline-image-item" role="button" tabindex="0" aria-label="CE-MEBSA UNDIP — Dokumentasi Riset Lapangan 1" data-open-cert="assets/images/experience/cemebsa-3.webp?v=3" data-cert-name="CE-MEBSA UNDIP — Dokumentasi Riset Lapangan 1">
+                  <img src="assets/images/experience/cemebsa-3.webp?v=3" alt="Dokumentasi Riset Lapangan CE-MEBSA UNDIP 1" style="object-position: center 45%" loading="lazy" decoding="async" />
                 </div>
-                <div class="timeline-image-item" data-open-cert="assets/images/experience/cemebsa-4.webp?v=3" data-cert-name="CE-MEBSA UNDIP — Dokumentasi Riset Lapangan 2">
-                  <img src="assets/images/experience/cemebsa-4.webp?v=3" alt="Dokumentasi Riset Lapangan CE-MEBSA UNDIP 2" style="object-position: center 45%" loading="lazy" />
+                <div class="timeline-image-item" role="button" tabindex="0" aria-label="CE-MEBSA UNDIP — Dokumentasi Riset Lapangan 2" data-open-cert="assets/images/experience/cemebsa-4.webp?v=3" data-cert-name="CE-MEBSA UNDIP — Dokumentasi Riset Lapangan 2">
+                  <img src="assets/images/experience/cemebsa-4.webp?v=3" alt="Dokumentasi Riset Lapangan CE-MEBSA UNDIP 2" style="object-position: center 45%" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -716,14 +785,14 @@
                 </div>
               </div>
               <div class="timeline-image-slot timeline-image-slot--trio">
-                <div class="timeline-image-item" data-open-cert="assets/images/experience/kalisari-2.jpg?v=3" data-cert-name="Klinik Pratama Kalisari Healthcare — Dokumentasi 1">
-                  <img src="assets/images/experience/kalisari-2.jpg?v=3" alt="Dokumentasi Magang Klinik Pratama Kalisari Healthcare 1" style="object-position: center 55%" loading="lazy" />
+                <div class="timeline-image-item" role="button" tabindex="0" aria-label="Klinik Pratama Kalisari Healthcare — Dokumentasi 1" data-open-cert="assets/images/experience/kalisari-2.jpg?v=3" data-cert-name="Klinik Pratama Kalisari Healthcare — Dokumentasi 1">
+                  <img src="assets/images/experience/kalisari-2.jpg?v=3" alt="Dokumentasi Magang Klinik Pratama Kalisari Healthcare 1" style="object-position: center 55%" loading="lazy" decoding="async" />
                 </div>
-                <div class="timeline-image-item" data-open-cert="assets/images/experience/kalisari.jpg?v=3" data-cert-name="Klinik Pratama Kalisari Healthcare — Dokumentasi 2">
-                  <img src="assets/images/experience/kalisari.jpg?v=3" alt="Dokumentasi Magang Klinik Pratama Kalisari Healthcare 2" style="object-position: center 45%" loading="lazy" />
+                <div class="timeline-image-item" role="button" tabindex="0" aria-label="Klinik Pratama Kalisari Healthcare — Dokumentasi 2" data-open-cert="assets/images/experience/kalisari.jpg?v=3" data-cert-name="Klinik Pratama Kalisari Healthcare — Dokumentasi 2">
+                  <img src="assets/images/experience/kalisari.jpg?v=3" alt="Dokumentasi Magang Klinik Pratama Kalisari Healthcare 2" style="object-position: center 45%" loading="lazy" decoding="async" />
                 </div>
-                <div class="timeline-image-item" data-open-cert="assets/images/experience/kalisari-3.webp?v=3" data-cert-name="Klinik Pratama Kalisari Healthcare — Dokumentasi 3">
-                  <img src="assets/images/experience/kalisari-3.webp?v=3" alt="Dokumentasi Magang Klinik Pratama Kalisari Healthcare 3" style="object-position: center 45%" loading="lazy" />
+                <div class="timeline-image-item" role="button" tabindex="0" aria-label="Klinik Pratama Kalisari Healthcare — Dokumentasi 3" data-open-cert="assets/images/experience/kalisari-3.webp?v=3" data-cert-name="Klinik Pratama Kalisari Healthcare — Dokumentasi 3">
+                  <img src="assets/images/experience/kalisari-3.webp?v=3" alt="Dokumentasi Magang Klinik Pratama Kalisari Healthcare 3" style="object-position: center 45%" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -758,14 +827,14 @@
                 </div>
               </div>
               <div class="timeline-image-slot timeline-image-slot--trio">
-                <div class="timeline-image-item" data-open-cert="assets/images/experience/jepara.jpg?v=3" data-cert-name="Dinas Perikanan Jepara — Dokumentasi 1">
-                  <img src="assets/images/experience/jepara.jpg?v=3" alt="Dokumentasi Magang Dinas Perikanan Jepara 1" style="object-position: center 45%" loading="lazy" />
+                <div class="timeline-image-item" role="button" tabindex="0" aria-label="Dinas Perikanan Jepara — Dokumentasi 1" data-open-cert="assets/images/experience/jepara.jpg?v=3" data-cert-name="Dinas Perikanan Jepara — Dokumentasi 1">
+                  <img src="assets/images/experience/jepara.jpg?v=3" alt="Dokumentasi Magang Dinas Perikanan Jepara 1" style="object-position: center 45%" loading="lazy" decoding="async" />
                 </div>
-                <div class="timeline-image-item" data-open-cert="assets/images/experience/jepara-2.webp?v=3" data-cert-name="Dinas Perikanan Jepara — Dokumentasi 2">
-                  <img src="assets/images/experience/jepara-2.webp?v=3" alt="Dokumentasi Magang Dinas Perikanan Jepara 2" style="object-position: center 45%" loading="lazy" />
+                <div class="timeline-image-item" role="button" tabindex="0" aria-label="Dinas Perikanan Jepara — Dokumentasi 2" data-open-cert="assets/images/experience/jepara-2.webp?v=3" data-cert-name="Dinas Perikanan Jepara — Dokumentasi 2">
+                  <img src="assets/images/experience/jepara-2.webp?v=3" alt="Dokumentasi Magang Dinas Perikanan Jepara 2" style="object-position: center 45%" loading="lazy" decoding="async" />
                 </div>
-                <div class="timeline-image-item" data-open-cert="assets/images/experience/jepara-3.jpeg?v=3" data-cert-name="Dinas Perikanan Jepara — Dokumentasi 3">
-                  <img src="assets/images/experience/jepara-3.jpeg?v=3" alt="Dokumentasi Magang Dinas Perikanan Jepara 3" style="object-position: center 45%" loading="lazy" />
+                <div class="timeline-image-item" role="button" tabindex="0" aria-label="Dinas Perikanan Jepara — Dokumentasi 3" data-open-cert="assets/images/experience/jepara-3.jpeg?v=3" data-cert-name="Dinas Perikanan Jepara — Dokumentasi 3">
+                  <img src="assets/images/experience/jepara-3.jpeg?v=3" alt="Dokumentasi Magang Dinas Perikanan Jepara 3" style="object-position: center 45%" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -800,14 +869,14 @@
                 </div>
               </div>
               <div class="timeline-image-slot timeline-image-slot--trio">
-                <div class="timeline-image-item" data-open-cert="assets/images/experience/hmif.jpg?v=3" data-cert-name="HMIF UNDIP — Dokumentasi 1">
-                  <img src="assets/images/experience/hmif.jpg?v=3" alt="Dokumentasi HMIF Universitas Diponegoro 1" style="object-position: center 48%" loading="lazy" />
+                <div class="timeline-image-item" role="button" tabindex="0" aria-label="HMIF UNDIP — Dokumentasi 1" data-open-cert="assets/images/experience/hmif.jpg?v=3" data-cert-name="HMIF UNDIP — Dokumentasi 1">
+                  <img src="assets/images/experience/hmif.jpg?v=3" alt="Dokumentasi HMIF Universitas Diponegoro 1" style="object-position: center 48%" loading="lazy" decoding="async" />
                 </div>
-                <div class="timeline-image-item" data-open-cert="assets/images/experience/hmif-2.jpeg?v=3" data-cert-name="HMIF UNDIP — Dokumentasi 2">
-                  <img src="assets/images/experience/hmif-2.jpeg?v=3" alt="Dokumentasi HMIF Universitas Diponegoro 2" style="object-position: center 45%" loading="lazy" />
+                <div class="timeline-image-item" role="button" tabindex="0" aria-label="HMIF UNDIP — Dokumentasi 2" data-open-cert="assets/images/experience/hmif-2.jpeg?v=3" data-cert-name="HMIF UNDIP — Dokumentasi 2">
+                  <img src="assets/images/experience/hmif-2.jpeg?v=3" alt="Dokumentasi HMIF Universitas Diponegoro 2" style="object-position: center 45%" loading="lazy" decoding="async" />
                 </div>
-                <div class="timeline-image-item" data-open-cert="assets/images/experience/hmif-3.jpeg?v=3" data-cert-name="HMIF UNDIP — Dokumentasi 3">
-                  <img src="assets/images/experience/hmif-3.jpeg?v=3" alt="Dokumentasi HMIF Universitas Diponegoro 3" style="object-position: center 45%" loading="lazy" />
+                <div class="timeline-image-item" role="button" tabindex="0" aria-label="HMIF UNDIP — Dokumentasi 3" data-open-cert="assets/images/experience/hmif-3.jpeg?v=3" data-cert-name="HMIF UNDIP — Dokumentasi 3">
+                  <img src="assets/images/experience/hmif-3.jpeg?v=3" alt="Dokumentasi HMIF Universitas Diponegoro 3" style="object-position: center 45%" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -862,7 +931,6 @@
     <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="container">
         <header class="sec-head reveal">
-          <span class="section-badge" data-i18n="secSkillsBadge">04 · Keahlian</span>
           <h2 class="sec-title" id="skills-title">
             <span data-i18n="secSkillsTitlePre">Keahlian &amp;</span>
             <em data-i18n="secSkillsTitleEm">Teknologi</em>
@@ -872,104 +940,96 @@
           </p>
         </header>
 
-        <div class="skills-grid reveal">
+        <div class="skill-ledger reveal">
           <!-- Group 1: Languages & Frameworks -->
-          <div class="skill-card">
-            <div class="skill-card__header">
-              <span class="skill-card__idx">01</span>
-              <span class="skill-card__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
-              </span>
+          <div class="skill-row">
+            <div class="skill-row__head">
+              <h3 data-i18n="skillCat1">Bahasa &amp; Framework</h3>
+              <p data-i18n="skillDesc1">Fondasi pemrograman backend, frontend, dan pengolahan data di aplikasi web maupun skrip analitik.</p>
             </div>
-            <h3 data-i18n="skillCat1">Bahasa &amp; Framework</h3>
-            <p data-i18n="skillDesc1">Fondasi pemrograman backend, frontend, dan pengolahan data di aplikasi web maupun skrip analitik.</p>
-            <div class="skill-pills">
-              <span class="skill-pill">Python</span>
-              <span class="skill-pill">SQL</span>
-              <span class="skill-pill">JavaScript</span>
-              <span class="skill-pill">TypeScript</span>
-              <span class="skill-pill">PHP</span>
-              <span class="skill-pill">Java</span>
-              <span class="skill-pill">C/C++</span>
-              <span class="skill-pill">React</span>
-              <span class="skill-pill">Next.js</span>
-              <span class="skill-pill">Laravel</span>
-              <span class="skill-pill">Node.js</span>
-              <span class="skill-pill">Tailwind CSS</span>
-              <span class="skill-pill">RESTful APIs</span>
+            <div class="skill-row__body">
+              <div class="skill-pills">
+                <span class="skill-pill">Python</span>
+                <span class="skill-pill">SQL</span>
+                <span class="skill-pill">JavaScript</span>
+                <span class="skill-pill">TypeScript</span>
+                <span class="skill-pill">PHP</span>
+                <span class="skill-pill">Java</span>
+                <span class="skill-pill">C/C++</span>
+                <span class="skill-pill">React</span>
+                <span class="skill-pill">Next.js</span>
+                <span class="skill-pill">Laravel</span>
+                <span class="skill-pill">Node.js</span>
+                <span class="skill-pill">Tailwind CSS</span>
+                <span class="skill-pill">RESTful APIs</span>
+              </div>
             </div>
           </div>
 
           <!-- Group 2: Data, Database & Tools -->
-          <div class="skill-card">
-            <div class="skill-card__header">
-              <span class="skill-card__idx">02</span>
-              <span class="skill-card__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-              </span>
+          <div class="skill-row">
+            <div class="skill-row__head">
+              <h3 data-i18n="skillCat2">Database, Analitik &amp; Tools</h3>
+              <p data-i18n="skillDesc2">Perancangan basis data relasional, analisis &amp; visualisasi data, GIS spasial, serta alur kolaborasi engineering.</p>
             </div>
-            <h3 data-i18n="skillCat2">Database, Analitik &amp; Tools</h3>
-            <p data-i18n="skillDesc2">Perancangan basis data relasional, analisis &amp; visualisasi data, GIS spasial, serta alur kolaborasi engineering.</p>
-            <div class="skill-pills">
-              <span class="skill-pill">MySQL</span>
-              <span class="skill-pill">PostgreSQL</span>
-              <span class="skill-pill">Power BI</span>
-              <span class="skill-pill">ArcGIS</span>
-              <span class="skill-pill">Excel / Sheets</span>
-              <span class="skill-pill">Git</span>
-              <span class="skill-pill">Postman</span>
-              <span class="skill-pill">Jira</span>
-              <span class="skill-pill">Figma</span>
+            <div class="skill-row__body">
+              <div class="skill-pills">
+                <span class="skill-pill">MySQL</span>
+                <span class="skill-pill">PostgreSQL</span>
+                <span class="skill-pill">Power BI</span>
+                <span class="skill-pill">ArcGIS</span>
+                <span class="skill-pill">Excel / Sheets</span>
+                <span class="skill-pill">Git</span>
+                <span class="skill-pill">Postman</span>
+                <span class="skill-pill">Jira</span>
+                <span class="skill-pill">Figma</span>
+              </div>
             </div>
           </div>
 
           <!-- Group 3: System Design & Methods -->
-          <div class="skill-card">
-            <div class="skill-card__header">
-              <span class="skill-card__idx">03</span>
-              <span class="skill-card__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="8.5" y="14" width="7" height="7" rx="1"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg>
-              </span>
+          <div class="skill-row">
+            <div class="skill-row__head">
+              <h3 data-i18n="skillCat3">Analisis &amp; Rekayasa Sistem</h3>
+              <p data-i18n="skillDesc3">Pemodelan kebutuhan terstruktur sebelum implementasi hingga pengujian menyeluruh.</p>
             </div>
-            <h3 data-i18n="skillCat3">Analisis &amp; Rekayasa Sistem</h3>
-            <p data-i18n="skillDesc3">Pemodelan kebutuhan terstruktur sebelum implementasi hingga pengujian menyeluruh.</p>
-            <div class="skill-pills">
-              <span class="skill-pill">ICONIX Process</span>
-              <span class="skill-pill">SRS &amp; UML Modeling</span>
-              <span class="skill-pill">WSM &amp; SAW Decision Support</span>
-              <span class="skill-pill">RBAC &amp; NextAuth</span>
-              <span class="skill-pill">ERP Workflows (O2C / P2P)</span>
-              <span class="skill-pill">Black-Box Testing &amp; QA</span>
-              <span class="skill-pill">Midtrans Integration</span>
+            <div class="skill-row__body">
+              <div class="skill-pills">
+                <span class="skill-pill">ICONIX Process</span>
+                <span class="skill-pill">SRS &amp; UML Modeling</span>
+                <span class="skill-pill">WSM &amp; SAW Decision Support</span>
+                <span class="skill-pill">RBAC &amp; NextAuth</span>
+                <span class="skill-pill">ERP Workflows (O2C / P2P)</span>
+                <span class="skill-pill">Black-Box Testing &amp; QA</span>
+                <span class="skill-pill">Midtrans Integration</span>
+              </div>
             </div>
           </div>
 
           <!-- Group 4: Soft Skills & Languages -->
-          <div class="skill-card">
-            <div class="skill-card__header">
-              <span class="skill-card__idx">04</span>
-              <span class="skill-card__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              </span>
+          <div class="skill-row">
+            <div class="skill-row__head">
+              <h3 data-i18n="skillCat4">Soft Skills &amp; Bahasa</h3>
+              <p data-i18n="skillDesc4">Keterampilan komunikasi lintas tim, pengelolaan stakeholder, dan koordinasi proyek.</p>
             </div>
-            <h3 data-i18n="skillCat4">Soft Skills &amp; Bahasa</h3>
-            <p data-i18n="skillDesc4">Keterampilan komunikasi lintas tim, pengelolaan stakeholder, dan koordinasi proyek.</p>
-            <div class="skill-pills">
-              <span class="skill-pill skill-pill--soft" data-i18n="soft1">Analytical Thinking</span>
-              <span class="skill-pill skill-pill--soft" data-i18n="soft2">Problem-Solving</span>
-              <span class="skill-pill skill-pill--soft" data-i18n="soft3">Cross-Functional Collaboration</span>
-              <span class="skill-pill skill-pill--soft" data-i18n="soft4">Effective Communication</span>
-              <span class="skill-pill skill-pill--soft" data-i18n="soft5">Stakeholder Management</span>
-              <span class="skill-pill skill-pill--soft" data-i18n="soft6">Time Management</span>
-              <span class="skill-pill skill-pill--soft" data-i18n="soft7">Attention to Detail</span>
-              <span class="skill-pill skill-pill--soft" data-i18n="soft8">Adaptability</span>
-              <span class="skill-pill skill-pill--soft" data-i18n="soft9">Agile Teamwork</span>
-              <span class="skill-pill skill-pill--soft" data-i18n="soft10">Project Coordination</span>
-            </div>
-            <div class="skill-langs">
-              <span class="skill-langs__label" data-i18n="langLabel">Bahasa</span>
-              <span class="skill-pill" data-i18n="lang1">Indonesia · Native</span>
-              <span class="skill-pill" data-i18n="lang2">English · Professional</span>
+            <div class="skill-row__body">
+              <div class="skill-pills">
+                <span class="skill-pill skill-pill--soft" data-i18n="soft1">Analytical Thinking</span>
+                <span class="skill-pill skill-pill--soft" data-i18n="soft2">Problem-Solving</span>
+                <span class="skill-pill skill-pill--soft" data-i18n="soft3">Cross-Functional Collaboration</span>
+                <span class="skill-pill skill-pill--soft" data-i18n="soft4">Effective Communication</span>
+                <span class="skill-pill skill-pill--soft" data-i18n="soft5">Stakeholder Management</span>
+                <span class="skill-pill skill-pill--soft" data-i18n="soft6">Time Management</span>
+                <span class="skill-pill skill-pill--soft" data-i18n="soft7">Attention to Detail</span>
+                <span class="skill-pill skill-pill--soft" data-i18n="soft8">Adaptability</span>
+                <span class="skill-pill skill-pill--soft" data-i18n="soft9">Agile Teamwork</span>
+                <span class="skill-pill skill-pill--soft" data-i18n="soft10">Project Coordination</span>
+              </div>
+              <div class="skill-langs">
+                <span class="skill-langs__label" data-i18n="langLabel">Bahasa</span>
+                <span class="skill-pill" data-i18n="lang1">Indonesia · Native</span>
+                <span class="skill-pill" data-i18n="lang2">English · Professional</span>
+              </div>
             </div>
           </div>
         </div>
@@ -980,18 +1040,23 @@
     <section class="section" id="certifications" aria-labelledby="cert-title">
       <div class="container">
         <header class="sec-head reveal">
-          <span class="section-badge" data-i18n="secCertsBadge">05 · Kredensial (11 Sertifikasi)</span>
           <h2 class="sec-title" id="cert-title">
             <span data-i18n="secCertsTitlePre">Sertifikasi</span>
             <em data-i18n="secCertsTitleEm">Resmi</em>
           </h2>
           <p class="sec-desc" data-i18n="secCertsDesc">
-            Validasi kompetensi di bidang Data Analytics &amp; Data Science, SQL, Python, Web Development, Cloud Computing, dan Manajemen Basis Data.
+            11 sertifikasi terverifikasi di bidang Data Analytics &amp; Data Science, SQL, Python, Web Development, Cloud Computing, dan Manajemen Basis Data.
           </p>
         </header>
 
+        <div class="cert-filters reveal" role="group" aria-label="Filter kategori sertifikasi">
+          <button type="button" class="cert-filter-btn is-active" data-cert-filter="all" aria-pressed="true" data-i18n="certFilterAll">Semua (11)</button>
+          <button type="button" class="cert-filter-btn" data-cert-filter="data" aria-pressed="false" data-i18n="certFilterData">Data &amp; SQL (6)</button>
+          <button type="button" class="cert-filter-btn" data-cert-filter="web" aria-pressed="false" data-i18n="certFilterWeb">Web, Cloud &amp; Git (5)</button>
+        </div>
+
         <div class="cert-registry reveal">
-          <div class="cert-row cert-row--interactive" data-open-cert="assets/images/certs/datacamp-associate-data-analyst.png" data-cert-name="Data Analyst Associate — DataCamp (ID: DAA0017034838195)">
+          <div class="cert-row cert-row--interactive" data-cert-cat="data" role="button" tabindex="0" aria-label="Data Analyst Associate — DataCamp (ID: DAA0017034838195)" data-open-cert="assets/images/certs/datacamp-associate-data-analyst.png" data-cert-name="Data Analyst Associate — DataCamp (ID: DAA0017034838195)">
             <div class="cert-row__main">
               <span class="cert-row__name" data-i18n="certDcTitle">Data Analyst Associate</span>
               <small class="cert-row__detail" data-i18n="certDcSub">Pengelolaan &amp; pembersihan data menggunakan SQL, eksplorasi data (EDA), pengujian statistik, serta penyusunan insight berbasis data · ID: DAA0017034838195</small>
@@ -1001,7 +1066,7 @@
             <span class="cert-row__year">2026</span>
           </div>
 
-          <div class="cert-row">
+          <div class="cert-row" data-cert-cat="data">
             <div class="cert-row__main">
               <span class="cert-row__name">Data Scientist Associate</span>
             </div>
@@ -1010,7 +1075,7 @@
             <span class="cert-row__year">2026</span>
           </div>
 
-          <div class="cert-row">
+          <div class="cert-row" data-cert-cat="data">
             <div class="cert-row__main">
               <span class="cert-row__name">SQL Associate</span>
             </div>
@@ -1019,7 +1084,7 @@
             <span class="cert-row__year">2026</span>
           </div>
 
-          <div class="cert-row">
+          <div class="cert-row" data-cert-cat="data">
             <div class="cert-row__main">
               <span class="cert-row__name">Python Developer Associate</span>
             </div>
@@ -1028,7 +1093,7 @@
             <span class="cert-row__year">2026</span>
           </div>
 
-          <div class="cert-row">
+          <div class="cert-row" data-cert-cat="web">
             <div class="cert-row__main">
               <span class="cert-row__name">GitHub Foundations</span>
             </div>
@@ -1037,7 +1102,7 @@
             <span class="cert-row__year">2026</span>
           </div>
 
-          <div class="cert-row cert-row--interactive" data-open-cert="assets/images/certs/komdigi-dta-web-dev.jpg" data-cert-name="Assistant Web Developer — Digital Talent Academy (KOMDIGI)">
+          <div class="cert-row cert-row--interactive" data-cert-cat="web" role="button" tabindex="0" aria-label="Assistant Web Developer — Digital Talent Academy (KOMDIGI)" data-open-cert="assets/images/certs/komdigi-dta-web-dev.jpg" data-cert-name="Assistant Web Developer — Digital Talent Academy (KOMDIGI)">
             <div class="cert-row__main">
               <span class="cert-row__name" data-i18n="cert0Title">Assistant Web Developer</span>
               <small class="cert-row__detail" data-i18n="cert0Sub">Pelatihan nasional pengembangan aplikasi web terstruktur (Digital Talent Scholarship 2026) · ID: 21211988840-11245/DTA/BLSDM.Komdigi/2026</small>
@@ -1047,7 +1112,7 @@
             <span class="cert-row__year">2026</span>
           </div>
 
-          <div class="cert-row">
+          <div class="cert-row" data-cert-cat="web">
             <div class="cert-row__main">
               <span class="cert-row__name">Front-End &amp; Back-End Development</span>
             </div>
@@ -1056,7 +1121,7 @@
             <span class="cert-row__year">2026</span>
           </div>
 
-          <div class="cert-row">
+          <div class="cert-row" data-cert-cat="web">
             <div class="cert-row__main">
               <span class="cert-row__name">Programming Fundamental</span>
             </div>
@@ -1065,7 +1130,7 @@
             <span class="cert-row__year">2026</span>
           </div>
 
-          <div class="cert-row cert-row--interactive" data-open-cert="assets/images/certs/alibaba-cloud-aca.jpg" data-cert-name="Alibaba Cloud Certified Associate (ACA)">
+          <div class="cert-row cert-row--interactive" data-cert-cat="web" role="button" tabindex="0" aria-label="Alibaba Cloud Certified Associate (ACA)" data-open-cert="assets/images/certs/alibaba-cloud-aca.jpg" data-cert-name="Alibaba Cloud Certified Associate (ACA)">
             <div class="cert-row__main">
               <span class="cert-row__name" data-i18n="cert1Title">Alibaba Cloud Certified Associate</span>
               <small class="cert-row__detail" data-i18n="cert1Sub">Arsitektur Cloud Computing: komputasi elastis (ECS), VPC, object storage (OSS), RDS, dan tata kelola keamanan · ID: IACA01241100180382L</small>
@@ -1075,7 +1140,7 @@
             <span class="cert-row__year">2024</span>
           </div>
 
-          <div class="cert-row cert-row--interactive" data-open-cert="assets/images/certs/oracle-database-sql.png" data-cert-name="Database Programming with SQL Course — Oracle Academy">
+          <div class="cert-row cert-row--interactive" data-cert-cat="data" role="button" tabindex="0" aria-label="Database Programming with SQL Course — Oracle Academy" data-open-cert="assets/images/certs/oracle-database-sql.png" data-cert-name="Database Programming with SQL Course — Oracle Academy">
             <div class="cert-row__main">
               <span class="cert-row__name" data-i18n="cert2Title">Database Programming with SQL Course</span>
               <small class="cert-row__detail" data-i18n="cert2Sub">Implementasi desain basis data menjadi database fisik menggunakan SQL: query relasional, join, agregasi, dan manipulasi data.</small>
@@ -1085,7 +1150,7 @@
             <span class="cert-row__year">2024</span>
           </div>
 
-          <div class="cert-row cert-row--interactive" data-open-cert="assets/images/certs/oracle-database-design.png" data-cert-name="Database Design Course — Oracle Academy">
+          <div class="cert-row cert-row--interactive" data-cert-cat="data" role="button" tabindex="0" aria-label="Database Design Course — Oracle Academy" data-open-cert="assets/images/certs/oracle-database-design.png" data-cert-name="Database Design Course — Oracle Academy">
             <div class="cert-row__main">
               <span class="cert-row__name" data-i18n="cert3Title">Database Design Course</span>
               <small class="cert-row__detail" data-i18n="cert3Sub">Analisis skenario bisnis, pemodelan ERD hingga normalisasi skema relasional untuk solusi basis data organisasi.</small>
@@ -1102,8 +1167,6 @@
     <section class="section" id="connect" aria-labelledby="connect-title">
       <div class="container">
         <div class="connect-wrapper reveal">
-          <span class="section-badge" data-i18n="secConnectBadge">06 · Kontak</span>
-
           <h2 class="connect__title" id="connect-title">
             <span data-i18n="secConnectTitlePre">Mari berdiskusi atau</span> <br />
             <em data-i18n="secConnectTitleEm">berkolaborasi.</em>
@@ -1116,7 +1179,7 @@
           <div class="email-box">
             <a href="mailto:arsyadgrants@gmail.com" id="email-link">arsyadgrants@gmail.com</a>
             <button type="button" class="copy-btn" id="copyEmail" data-email="arsyadgrants@gmail.com">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span data-i18n="copyEmailBtn">Salin email</span>
             </button>
           </div>
@@ -1124,8 +1187,8 @@
           <div class="socials-grid">
             <a class="social-item" href="tel:+6285290647411" id="social-phone">
               <div class="social-item__top">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
               </div>
               <div>
                 <small data-i18n="connectPhoneLabel">Telepon / WA</small>
@@ -1135,8 +1198,8 @@
 
             <a class="social-item" href="https://linkedin.com/in/arsyadgrants" target="_blank" rel="noopener me" id="social-linkedin">
               <div class="social-item__top">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
               </div>
               <div>
                 <small>LinkedIn</small>
@@ -1146,8 +1209,8 @@
 
             <a class="social-item" href="https://github.com/Syadgs" target="_blank" rel="noopener me" id="social-github">
               <div class="social-item__top">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>
-                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>
+                <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
               </div>
               <div>
                 <small>GitHub</small>
@@ -1157,7 +1220,7 @@
 
             <div class="social-item" id="social-location">
               <div class="social-item__top">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               </div>
               <div>
                 <small data-i18n="connectLocLabel">Lokasi</small>
@@ -1186,22 +1249,22 @@
     <div class="modal__backdrop" data-close-resume></div>
     <div class="modal__dialog">
       <div class="modal__head">
-        <span class="section-badge" style="margin-bottom:0" id="resume-name">CV Terbaru · Arsyad Grant Saputro</span>
+        <h2 class="section-badge resume-modal__badge" id="resume-name">CV Terbaru · Arsyad Grant Saputro</h2>
         <div class="modal__actions">
           <div class="resume-tabs" role="tablist" aria-label="Tampilan CV">
             <button type="button" class="resume-tab is-active" data-resume-tab="pdf" role="tab" aria-selected="true" data-i18n="resumeTabPdf">Pratinjau PDF</button>
             <button type="button" class="resume-tab" data-resume-tab="summary" role="tab" aria-selected="false" data-i18n="resumeTabSummary">Ringkasan Teks</button>
           </div>
           <a href="assets/docs/CV-Arsyad-Grant-Saputro.pdf?v=202611" target="_blank" rel="noopener" class="btn btn--ghost" id="resume-view">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             <span data-i18n="resumeOpenTab">Buka PDF</span>
           </a>
           <a href="assets/docs/CV-Arsyad-Grant-Saputro.pdf?v=202611" download="CV-Arsyad-Grant-Saputro.pdf" class="btn btn--primary" id="resume-download">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
             <span data-i18n="resumeDownload">Unduh PDF</span>
           </a>
           <button type="button" class="modal__close" data-close-resume aria-label="Tutup resume" id="resume-close">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
       </div>
@@ -1218,7 +1281,7 @@
 
       <!-- Tab 2: Structured Interactive HTML Summary -->
       <div class="resume-pane resume-body" id="resumePaneSummary">
-        <div class="resume-title">Arsyad Grant Saputro</div>
+        <h3 class="resume-title">Arsyad Grant Saputro</h3>
         <div class="resume-subtitle" data-i18n="resumeSubtitle">Bachelor's, Computer Science · Universitas Diponegoro (GPA 3.55 · Cum Laude)</div>
         <div class="resume-contact">
           <a href="mailto:arsyadgrants@gmail.com">arsyadgrants@gmail.com</a>
@@ -1230,14 +1293,14 @@
         </div>
 
         <div class="resume-sec">
-          <h5 data-i18n="resumeSummaryHead">Ringkasan Profesional</h5>
+          <h4 data-i18n="resumeSummaryHead">Ringkasan Profesional</h4>
           <p data-i18n="resumeSummaryText" style="color: var(--fg-soft); font-size: 13.5px; line-height: 1.65;">
             Lulusan Informatika dengan fondasi kuat pada analisis data, pengembangan perangkat lunak dan web, serta manajemen basis data. Berpengalaman membangun dashboard monitoring real-time, sistem reservasi berbasis web, dan dataset spasial terstruktur lintas proyek riset, kesehatan, dan sektor publik.
           </p>
         </div>
 
         <div class="resume-sec">
-          <h5 data-i18n="resumeEduHead">Pendidikan</h5>
+          <h4 data-i18n="resumeEduHead">Pendidikan</h4>
           <div class="resume-item">
             <strong>Bachelor's, Computer Science — Diponegoro University</strong>
             <time>Aug 2022 – Sep 2026</time>
@@ -1246,46 +1309,46 @@
         </div>
 
         <div class="resume-sec">
-          <h5 data-i18n="resumeExpHead">Pengalaman Profesional</h5>
+          <h4 data-i18n="resumeExpHead">Pengalaman Profesional</h4>
           <div class="resume-item">
             <strong>IoT Research Team Assistant &amp; Web Developer Assistant — CE-MEBSA UNDIP</strong>
             <time>Jan 2026 – Sep 2026 · Semarang</time>
-            <span>Instalasi sensor kualitas air IoT Smart Robotic IMTA, pembangunan dashboard monitoring web, serta pembersihan &amp; visualisasi log sensor time-series (DO, pH, suhu, kekeruhan, salinitas) di Excel.</span>
+            <span data-i18n="resumeExp0">Instalasi sensor kualitas air IoT Smart Robotic IMTA, pembangunan dashboard monitoring web, serta pembersihan &amp; visualisasi log sensor time-series (DO, pH, suhu, kekeruhan, salinitas) di Excel.</span>
           </div>
           <div class="resume-item">
             <strong>Web Developer Intern — Klinik Pratama Kalisari Healthcare</strong>
             <time>Jan 2025 – Feb 2025 · Jakarta Timur</time>
-            <span>Pengembangan web appointment booking full-stack menggunakan PHP dan MySQL untuk menyederhanakan registrasi pasien.</span>
+            <span data-i18n="resumeExp1">Pengembangan web appointment booking full-stack menggunakan PHP dan MySQL untuk menyederhanakan registrasi pasien.</span>
           </div>
           <div class="resume-item">
             <strong>Spatial Database Developer Intern — Dinas Perikanan Jepara</strong>
             <time>Jul 2024 – Aug 2024 · Jepara</time>
-            <span>Survei lapangan pembudidaya ikan, pembangunan basis data spasial di ArcGIS, serta kompilasi &amp; pembersihan dataset survei di Excel.</span>
+            <span data-i18n="resumeExp2">Survei lapangan pembudidaya ikan, pembangunan basis data spasial di ArcGIS, serta kompilasi &amp; pembersihan dataset survei di Excel.</span>
           </div>
         </div>
 
         <div class="resume-sec">
-          <h5 data-i18n="resumeOrgHead">Pengalaman Organisasi</h5>
+          <h4 data-i18n="resumeOrgHead">Pengalaman Organisasi</h4>
           <div class="resume-item">
             <strong>Research and Development Staff — HMIF UNDIP</strong>
             <time>Jan 2023 – Jan 2025 · Semarang</time>
-            <span>Pengawas internal SALITI (KPI &amp; SOP 16 pengurus), ketua TAMASYA (90+ pengurus), koordinator LO Annual Informatics Competition (40+ peserta), serta survei restrukturisasi departemen.</span>
+            <span data-i18n="resumeOrg0">Pengawas internal SALITI (KPI &amp; SOP 16 pengurus), ketua TAMASYA (90+ pengurus), koordinator LO Annual Informatics Competition (40+ peserta), serta survei restrukturisasi departemen.</span>
           </div>
         </div>
 
         <div class="resume-sec">
-          <h5 data-i18n="resumeProjHead">Proyek</h5>
-          <div class="resume-item"><strong>AquaLife</strong><span>Laravel · React · MySQL · PHP — DSS kualitas air &amp; EWS (WSM/SAW, ICONIX Process, Midtrans).</span></div>
-          <div class="resume-item"><strong>RWPay</strong><span>Next.js · TypeScript · Tailwind CSS · PostgreSQL — Digitalisasi kas warga RW 08 Sambiroto, billing otomatis, ekspor PDF &amp; Excel.</span></div>
-          <div class="resume-item"><strong>ESSMS_SE</strong><span>Next.js · React · TypeScript · PostgreSQL — Sistem ERP end-to-end (O2C, P2P, Inventory, RBAC NextAuth, PDF invoice).</span></div>
-          <div class="resume-item"><strong>Homecare Kalisari</strong><span>Laravel · React · Tailwind CSS · MySQL — Reservasi layanan klinik, validasi slot backend, &amp; penomoran antrean otomatis.</span></div>
-          <div class="resume-item"><strong>Personal Developer Portfolio Website</strong><span>HTML · CSS · JavaScript — Situs portofolio statis responsif tanpa framework overhead.</span></div>
+          <h4 data-i18n="resumeProjHead">Proyek</h4>
+          <div class="resume-item"><strong>AquaLife</strong><span data-i18n="resumeProj0">Laravel · React · MySQL · PHP — DSS kualitas air &amp; EWS (WSM/SAW, ICONIX Process, Midtrans).</span></div>
+          <div class="resume-item"><strong>RWPay</strong><span data-i18n="resumeProj1">Next.js · TypeScript · Tailwind CSS · PostgreSQL — Digitalisasi kas warga RW 08 Sambiroto, billing otomatis, ekspor PDF &amp; Excel.</span></div>
+          <div class="resume-item"><strong>ESSMS_SE</strong><span data-i18n="resumeProj2">Next.js · React · TypeScript · PostgreSQL — Sistem ERP end-to-end (O2C, P2P, Inventory, RBAC NextAuth, PDF invoice).</span></div>
+          <div class="resume-item"><strong>Homecare Kalisari</strong><span data-i18n="resumeProj3">Laravel · React · Tailwind CSS · MySQL — Reservasi layanan klinik, validasi slot backend, &amp; penomoran antrean otomatis.</span></div>
+          <div class="resume-item"><strong>Personal Developer Portfolio Website</strong><span data-i18n="resumeProj4">HTML · CSS · JavaScript — Situs portofolio statis responsif tanpa framework overhead.</span></div>
         </div>
 
         <div class="resume-sec">
-          <h5 data-i18n="resumeCertsHead">Sertifikasi (11)</h5>
+          <h4 data-i18n="resumeCertsHead">Sertifikasi (11)</h4>
           <div class="resume-item">
-            <span>Alibaba Cloud Certified Associate (2024) · Data Analyst Associate, Data Scientist Associate, SQL Associate, Python Developer Associate, GitHub Foundations (DataCamp 2026) · Assistant Web Developer, Front-End &amp; Back-End Development, Programming Fundamental (Digital Talent Academy 2026) · Database Programming with SQL (Oracle 2024) · Database Design (Oracle 2023).</span>
+            <span data-i18n="resumeCertsList">Alibaba Cloud Certified Associate (2024) · Data Analyst Associate, Data Scientist Associate, SQL Associate, Python Developer Associate, GitHub Foundations (DataCamp 2026) · Assistant Web Developer, Front-End &amp; Back-End Development, Programming Fundamental (Digital Talent Academy 2026) · Database Programming with SQL (Oracle 2024) · Database Design (Oracle 2023).</span>
           </div>
         </div>
       </div>
@@ -1297,39 +1360,48 @@
     <div class="modal__backdrop" id="certModalBackdrop"></div>
     <div class="modal__dialog cert-modal__dialog">
       <div class="modal__head">
-        <h3 id="certModalTitle" class="cert-modal__title">Pratinjau Sertifikat</h3>
+        <h2 id="certModalTitle" class="cert-modal__title">Pratinjau Sertifikat</h2>
         <div class="modal__actions">
+          <span id="certModalCounter" class="cert-modal__counter is-hidden" aria-live="polite">01 / 01</span>
+          <div id="certModalNav" class="cert-modal__nav is-hidden" role="group" aria-label="Navigasi galeri">
+            <button type="button" class="cert-modal__nav-btn" id="certModalPrev" aria-label="Gambar sebelumnya">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="cert-modal__nav-btn" id="certModalNext" aria-label="Gambar berikutnya">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
           <a id="certModalDownload" href="#" download class="btn btn--ghost cert-modal__download-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
             <span data-i18n="btnDownloadCert">Unduh Gambar</span>
           </a>
           <button type="button" class="modal__close" id="certModalClose" aria-label="Tutup sertifikat">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
       </div>
       <div class="cert-modal__body">
-        <img id="certModalImg" src="" alt="Pratinjau Dokumen Asli" />
+        <img id="certModalImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Pratinjau Dokumen Asli" />
       </div>
     </div>
   </div>
 
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
     <span id="toastText">Email disalin ke clipboard!</span>
   </div>
 
   <!-- Translation Dictionary -->
-  <script src="js/translations.js?v=202611m"></script>
-  <!-- GSAP & ScrollTrigger (Desktop Sticky Stack Only) -->
+  <script src="js/translations.js?v=202611w" defer></script>
+  <!-- GSAP & ScrollTrigger -->
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
   <!-- Main Application Logic -->
-  <script src="js/main.js?v=202611m" defer></script>
+  <script src="js/main.js?v=202611ab" defer></script>
   <!-- Full-Bleed Hero Fluid Ink Engine -->
-  <script src="js/fluid-hero.js?v=202611m" defer></script>
-  <!-- Progressive Desktop Stacking, Spotlight & Screenshot Switcher -->
-  <script src="js/motion.js?v=202611m" defer></script>
+  <script src="js/fluid-hero.js?v=202611r" defer></script>
+  <!-- Kinetic Scroll, Split-Stage & Editorial Method Ledger -->
+  <script src="js/motion.js?v=202611ac" defer></script>
 </body>
 </html>
