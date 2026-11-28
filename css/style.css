@@ -171,7 +171,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 ul, ol { list-style: none; }
 ::selection { background: var(--orange); color: var(--orange-text); }
 :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
-
+                                                
 /* ---------- 3. Reading Progress & Side Section Rail ---------- */
 .scroll-progress {
   position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 120;
