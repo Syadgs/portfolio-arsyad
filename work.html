@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arsip Proyek — Arsyad Grant Saputro</title>
+  <meta name="description" content="Arsip lengkap 7 proyek rekayasa perangkat lunak, analitik data, IoT biomonitoring, sistem ERP, aplikasi klinik, dan GIS oleh Arsyad Grant Saputro." />
+  <meta name="theme-color" content="#0c0c0e" id="themeMeta" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0c0e' stroke='%23d4af63' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='serif' font-weight='700' font-size='25' fill='%23f3f2ee'%3EAG%3C/text%3E%3C/svg%3E" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("portfolio_theme");
+        if (t === "light") document.documentElement.setAttribute("data-theme", "light");
+        if (localStorage.getItem("portfolio_reduce_motion") === "true") {
+          document.documentElement.classList.add("reduce-motion");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=202611t" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skipToMain">Lewati ke konten utama</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+
+  <!-- Ambient Dot-Matrix Video Backdrop -->
+  <div class="ambient-matrix is-active" id="ambientMatrix" aria-hidden="true">
+    <video
+      class="ambient-matrix__video"
+      id="ambientMatrixVideo"
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      data-src="assets/videos/4990231-hd_1920_1080_30fps.mp4"
+    ></video>
+    <div class="ambient-matrix__veil"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <div class="nav__brand-group">
+        <a href="index.html" class="nav__brand" aria-label="Kembali ke beranda">
+          <span class="nav__logo">AG</span>
+          <span class="nav__name">Arsyad Grant</span>
+        </a>
+        <span class="nav__clock" id="navClock" aria-hidden="true">Semarang · --:-- WIB</span>
+      </div>
+
+      <nav class="nav__links" aria-label="Navigasi Halaman">
+        <a href="index.html#projects" class="nav__link" data-i18n="navProjects">Proyek</a>
+        <a href="index.html#publications" class="nav__link" data-i18n="navPubs">Publikasi</a>
+        <a href="index.html#experience" class="nav__link" data-i18n="navExperience">Pengalaman</a>
+        <a href="index.html#skills" class="nav__link" data-i18n="navSkills">Keahlian</a>
+        <a href="index.html#connect" class="nav__link" data-i18n="navContact">Kontak</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button type="button" class="util-btn" id="themeToggle" aria-pressed="false" title="Ganti Tema Terang / Gelap">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.93 7.07 1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span class="util-btn__label" id="themeLabel" data-i18n="btnThemeLight">Terang</span>
+        </button>
+
+        <button type="button" class="util-btn" id="motionToggle" aria-pressed="false" title="Jeda atau aktifkan animasi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          <span class="util-btn__label" id="motionLabel" data-i18n="btnMotionPause">Jeda Animasi</span>
+        </button>
+
+        <div class="lang-toggle" id="langToggle" role="group" aria-label="Switch Language / Ganti Bahasa">
+          <button type="button" class="lang-btn is-active" data-lang="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a href="assets/docs/CV-Arsyad-Grant-Saputro.pdf?v=202611" target="_blank" rel="noopener" class="nav__status" data-i18n="navCv">CV Terbaru</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="archive-hero">
+      <div class="container">
+        <a href="index.html" class="archive-back" data-i18n="archiveBack">← Kembali ke Beranda</a>
+        <h1 class="archive-hero__title">
+          <span data-i18n="archiveTitlePre">Arsip Lengkap</span>
+          <em data-i18n="archiveTitleEm">7 Proyek</em>
+        </h1>
+        <p class="archive-hero__desc" data-i18n="archiveDesc">
+          Seluruh proyek perangkat lunak, riset IoT, sistem klinik, ERP, hingga basis data spasial — lengkap dengan filter disiplin dan galeri antarmuka.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="cert-filters" role="group" aria-label="Filter kategori proyek">
+          <button type="button" class="cert-filter-btn is-active" data-project-filter="all" aria-pressed="true" data-i18n="archiveFilterAll">Semua (7)</button>
+          <button type="button" class="cert-filter-btn" data-project-filter="web" aria-pressed="false" data-i18n="archiveFilterWeb">Full-Stack Web (4)</button>
+          <button type="button" class="cert-filter-btn" data-project-filter="data" aria-pressed="false" data-i18n="archiveFilterData">Data, IoT &amp; GIS (3)</button>
+        </div>
+
+        <div class="archive-grid">
+          <!-- 01: AquaLife -->
+          <article class="archive-card" data-project-cat="data">
+            <div class="project-card__top">
+              <span class="project-card__index">01 / AQUALIFE</span>
+              <div class="project-card__tags">
+                <span class="badge badge--subtle" data-i18n="aquaBadge1">Skripsi S1 · Cum Laude</span>
+                <span class="badge badge--subtle" data-i18n="aquaBadge2">Decision Support &amp; EWS</span>
+              </div>
+            </div>
+            <div class="archive-card__body">
+              <div class="project-card__main">
+                <h2 class="project-card__title">AquaLife</h2>
+                <p class="project-card__sub" data-i18n="aquaSub">Penilaian Kualitas Air &amp; Early Warning System Akuakultur</p>
+                <p class="project-card__summary" data-i18n="aquaSummary">Membangun aplikasi web full-stack penilaian kualitas air akuakultur dan Early Warning System (EWS) menggunakan algoritma WSM dan SAW untuk mengevaluasi data sensor IoT multi-parameter.</p>
+                <dl class="project-facts">
+                  <div class="fact-row"><dt data-i18n="aquaCtxLabel">Konteks</dt><dd data-i18n="aquaCtxDesc">Tugas Akhir S1 · Ce-MEBSA UNDIP · Agu 2025 – Sep 2026</dd></div>
+                  <div class="fact-row"><dt data-i18n="aquaRoleLabel">Analisis &amp; QA</dt><dd data-i18n="aquaRoleDesc"><b>ICONIX Process</b> (10 use cases, SRS, diagram UML) serta validasi black-box testing.</dd></div>
+                </dl>
+                <div class="project-card__actions">
+                  <div class="chips"><span class="chip">Laravel</span><span class="chip">React</span><span class="chip">MySQL</span><span class="chip">PHP</span><span class="chip">Midtrans</span></div>
+                  <a href="https://jatengdaily.com/2026/undip-perkuat-riset-akuakultur-berkelanjutan-prof-sapto-paparkan-smart-biomonitoring-di-icomb-2026/" target="_blank" rel="noopener noreferrer" class="project-link" data-i18n="pub1BtnMedia">Baca Liputan JatengDaily ↗</a>
+                </div>
+              </div>
+              <div class="project-preview" data-gallery="archive-aqualife">
+                <div class="preview-body">
+                  <div class="project-shot" data-gallery-btn data-open-cert="assets/images/projects/aqualife-calc.png" data-cert-name="AquaLife — Hitung Kualitas Air (WSM)" role="button" tabindex="0" aria-label="AquaLife — Hitung Kualitas Air (WSM)">
+                    <img data-gallery-img src="assets/images/projects/aqualife-calc.png" alt="Tampilan Hitung Kualitas Air AquaLife" width="1600" height="900" loading="lazy" decoding="async" />
+                    <span class="project-shot__hint" data-i18n="previewZoomHint">Klik gambar untuk perbesar ↗</span>
+                  </div>
+                  <div class="preview-tabs preview-tabs--shots" role="group" aria-label="Screenshot AquaLife">
+                    <button type="button" class="preview-tab is-active" aria-pressed="true" data-i18n="aquaTab1" data-shot-src="assets/images/projects/aqualife-calc.png" data-shot-title="AquaLife — Hitung Kualitas Air (WSM)" data-shot-fit="cover">Perhitungan</button>
+                    <button type="button" class="preview-tab" aria-pressed="false" data-i18n="aquaTab2" data-shot-src="assets/images/projects/aqualife-landing.jpg" data-shot-title="AquaLife — Halaman Utama &amp; Keramba IMTA" data-shot-fit="cover">Landing</button>
+                    <button type="button" class="preview-tab" aria-pressed="false" data-i18n="aquaTab3" data-shot-src="assets/images/projects/aqualife-admin.png" data-shot-title="AquaLife — Kelola Pengguna &amp; RBAC" data-shot-fit="cover">Admin RBAC</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02: RWPay -->
+          <article class="archive-card" data-project-cat="web">
+            <div class="project-card__top">
+              <span class="project-card__index">02 / RWPAY</span>
+              <div class="project-card__tags">
+                <span class="badge badge--subtle" data-i18n="rwBadge1">KKN-T UNDIP · Sambiroto</span>
+                <span class="badge badge--subtle" data-i18n="rwBadge2">Civic Finance</span>
+              </div>
+            </div>
+            <div class="archive-card__body">
+              <div class="project-card__main">
+                <h2 class="project-card__title">RWPay</h2>
+                <p class="project-card__sub" data-i18n="rwSub">Digitalisasi Administrasi Iuran Kas Warga RW 08 Sambiroto</p>
+                <p class="project-card__summary" data-i18n="rwSummary">Mendigitalisasi administrasi iuran kas warga RW 08 Sambiroto dengan platform web terpusat pengganti buku kas manual.</p>
+                <dl class="project-facts">
+                  <div class="fact-row"><dt data-i18n="rwCtxLabel">Konteks</dt><dd data-i18n="rwCtxDesc">Program KKN-T · Kelurahan Sambiroto, Semarang</dd></div>
+                  <div class="fact-row"><dt data-i18n="rwProbLabel">Masalah</dt><dd data-i18n="rwProbDesc">Pencatatan iuran di buku kertas rawan selisih, sulit dilacak, dan lambat direkap.</dd></div>
+                </dl>
+                <div class="project-card__actions">
+                  <div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS</span><span class="chip">PostgreSQL</span></div>
+                  <a href="https://www.kompasiana.com/dhanisajuliaputri/6898ba4634777c30ee16a595/tim-145-kkn-t-undip-2025-hadirkan-website-untuk-digitalisasi-administrasi-di-rw-08-kelurahan-sambiroto" target="_blank" rel="noopener noreferrer" class="project-link" data-i18n="pub2BtnMedia">Baca Artikel Kompasiana ↗</a>
+                </div>
+              </div>
+              <div class="project-preview" data-gallery="archive-rwpay">
+                <div class="preview-body">
+                  <div class="project-shot" data-gallery-btn data-open-cert="assets/images/projects/rwpay-dashboard.png" data-cert-name="RWPay — Dashboard Ringkasan Kas &amp; Tunggakan" role="button" tabindex="0" aria-label="RWPay — Dashboard Ringkasan Kas &amp; Tunggakan">
+                    <img data-gallery-img src="assets/images/projects/rwpay-dashboard.png" alt="Dashboard RWPay RW 08 Sambiroto" width="1600" height="900" loading="lazy" decoding="async" />
+                    <span class="project-shot__hint" data-i18n="previewZoomHint">Klik gambar untuk perbesar ↗</span>
+                  </div>
+                  <div class="preview-tabs preview-tabs--shots" role="group" aria-label="Screenshot RWPay">
+                    <button type="button" class="preview-tab is-active" aria-pressed="true" data-i18n="rwTab1" data-shot-src="assets/images/projects/rwpay-dashboard.png" data-shot-title="RWPay — Dashboard Ringkasan Kas &amp; Tunggakan" data-shot-fit="cover">Dashboard</button>
+                    <button type="button" class="preview-tab" aria-pressed="false" data-i18n="rwTab2" data-shot-src="assets/images/projects/rwpay-landing.png" data-shot-title="RWPay — Halaman Utama RW 08 Sambiroto" data-shot-fit="cover">Landing</button>
+                    <button type="button" class="preview-tab" aria-pressed="false" data-i18n="rwTab3" data-shot-src="assets/images/projects/rwpay-report.png" data-shot-title="RWPay — Ekspor Laporan Keuangan Bulanan" data-shot-fit="contain">Laporan PDF</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03: Homecare Kalisari -->
+          <article class="archive-card" data-project-cat="web">
+            <div class="project-card__top">
+              <span class="project-card__index">03 / KALISARI HEALTHCARE</span>
+              <div class="project-card__tags">
+                <span class="badge badge--subtle" data-i18n="kalisariBadge1">Magang · Healthcare</span>
+                <span class="badge badge--subtle" data-i18n="kalisariBadge2">Booking &amp; Klinik</span>
+              </div>
+            </div>
+            <div class="archive-card__body">
+              <div class="project-card__main">
+                <h2 class="project-card__title" data-i18n="kalisariTitle">Homecare Kalisari</h2>
+                <p class="project-card__sub" data-i18n="kalisariSub">Sistem Informasi Layanan Kesehatan &amp; Reservasi Pasien</p>
+                <p class="project-card__summary" data-i18n="kalisariDesc">Aplikasi web layanan kesehatan dan reservasi janji temu pasien untuk mendigitalkan pendaftaran klinik.</p>
+                <dl class="project-facts">
+                  <div class="fact-row"><dt data-i18n="kalisariCtxLabel">Konteks</dt><dd data-i18n="kalisariCtxDesc">Magang · Klinik Pratama Kalisari Healthcare · Jan – Feb 2025</dd></div>
+                  <div class="fact-row"><dt data-i18n="kalisariRoleLabel">Peran</dt><dd data-i18n="kalisariRoleDesc"><b>Full-Stack Web Developer</b> — validasi slot backend, penomoran antrean otomatis, &amp; dashboard analitik.</dd></div>
+                </dl>
+                <div class="project-card__actions">
+                  <div class="chips"><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">React</span><span class="chip">Tailwind CSS</span><span class="chip">MySQL</span></div>
+                  <a href="https://github.com/Syadgs" target="_blank" rel="noopener noreferrer" class="project-link" data-i18n="projLinkRepo">Lihat GitHub ↗</a>
+                </div>
+              </div>
+              <div class="project-preview" data-gallery="archive-kalisari">
+                <div class="preview-body">
+                  <div class="project-shot" data-gallery-btn data-open-cert="assets/images/projects/kalisari-dashboard.png" data-cert-name="Klinik Kalisari — Dashboard Analitik &amp; Rating Dokter" role="button" tabindex="0" aria-label="Klinik Kalisari — Dashboard Analitik &amp; Rating Dokter">
+                    <img data-gallery-img src="assets/images/projects/kalisari-dashboard.png" alt="Dashboard Analitik Klinik Pratama Kalisari Healthcare" width="1600" height="900" loading="lazy" decoding="async" />
+                    <span class="project-shot__hint" data-i18n="previewZoomHint">Klik gambar untuk perbesar ↗</span>
+                  </div>
+                  <div class="preview-tabs preview-tabs--shots" role="group" aria-label="Screenshot Homecare Kalisari">
+                    <button type="button" class="preview-tab is-active" aria-pressed="true" data-i18n="kalisariTab1" data-shot-src="assets/images/projects/kalisari-dashboard.png" data-shot-title="Klinik Kalisari — Dashboard Analitik &amp; Rating Dokter" data-shot-fit="cover">Dashboard</button>
+                    <button type="button" class="preview-tab" aria-pressed="false" data-i18n="kalisariTab2" data-shot-src="assets/images/projects/kalisari-landing.png" data-shot-title="Klinik Kalisari — Beranda &amp; Daftar Layanan" data-shot-fit="cover">Beranda</button>
+                    <button type="button" class="preview-tab" aria-pressed="false" data-i18n="kalisariTab3" data-shot-src="assets/images/projects/kalisari-regist.png" data-shot-title="Klinik Kalisari — Formulir Pendaftaran Pasien Baru" data-shot-fit="contain">Pendaftaran</button>
+                    <button type="button" class="preview-tab" aria-pressed="false" data-i18n="kalisariTab4" data-shot-src="assets/images/projects/kalisari-location.png" data-shot-title="Klinik Kalisari — Layanan Homecare &amp; Lokasi Peta" data-shot-fit="contain">Homecare &amp; Lokasi</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04: ESSMS_SE -->
+          <article class="archive-card" data-project-cat="web">
+            <div class="project-card__top">
+              <span class="project-card__index">04 / ESSMS_SE</span>
+              <div class="project-card__tags"><span class="badge badge--subtle">Enterprise ERP · O2C &amp; P2P</span></div>
+            </div>
+            <div class="archive-card__body archive-card__body--single">
+              <div class="project-card__main">
+                <h2 class="project-card__title">ESSMS_SE</h2>
+                <p class="project-card__summary" data-i18n="essmsSummary">Merancang arsitektur sistem ERP berbasis web dari ujung ke ujung yang mereplikasi alur bisnis inti Order-to-Cash (O2C), Procure-to-Pay (P2P), dan Inventory Management.</p>
+                <div class="project-card__actions">
+                  <div class="chips"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">PostgreSQL</span><span class="chip">NextAuth</span></div>
+                  <a href="https://github.com/Syadgs" target="_blank" rel="noopener noreferrer" class="project-link" data-i18n="projLinkRepo">Lihat GitHub ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05: Portfolio Website -->
+          <article class="archive-card" data-project-cat="web">
+            <div class="project-card__top">
+              <span class="project-card__index">05 / PORTFOLIO WEB</span>
+              <div class="project-card__tags"><span class="badge badge--subtle">Static Web · WebGL Fluid</span></div>
+            </div>
+            <div class="archive-card__body archive-card__body--single">
+              <div class="project-card__main">
+                <h2 class="project-card__title" data-i18n="portfolioTitle">Personal Developer Portfolio Website</h2>
+                <p class="project-card__summary" data-i18n="portfolioDesc">Merancang dan men-deploy situs portofolio statis yang responsif dan ringan tanpa ketergantungan framework eksternal.</p>
+                <div class="project-card__actions">
+                  <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">WebGL</span></div>
+                  <a href="index.html" class="project-link" data-i18n="archiveBack">← Kembali ke Beranda</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 06: IoT Ce-MEBSA -->
+          <article class="archive-card" data-project-cat="data">
+            <div class="project-card__top">
+              <span class="project-card__index">06 / CE-MEBSA IOT</span>
+              <div class="project-card__tags"><span class="badge badge--subtle">Research · IoT Sensors</span></div>
+            </div>
+            <div class="archive-card__body">
+              <div class="project-card__main">
+                <h2 class="project-card__title" data-i18n="iotTitle">Dashboard Monitoring IoT Ce-MEBSA</h2>
+                <p class="project-card__summary" data-i18n="iotDesc">Pengembangan dashboard pemantauan sensor kualitas air keramba Smart Robotic IMTA serta pengolahan data deret waktu DO, pH, suhu, kekeruhan, dan salinitas.</p>
+                <div class="project-card__actions">
+                  <div class="chips"><span class="chip">IoT Sensors</span><span class="chip">Time-Series Excel</span><span class="chip">GPS Tracking</span></div>
+                </div>
+              </div>
+              <div class="project-preview">
+                <div class="project-shot" data-open-cert="assets/images/experience/cemebsa-2.jpg?v=4" data-cert-name="CE-MEBSA UNDIP — Dashboard Monitoring Smart Biomonitoring" role="button" tabindex="0" aria-label="CE-MEBSA UNDIP — Dashboard Monitoring Smart Biomonitoring">
+                  <img src="assets/images/experience/cemebsa-2.jpg?v=4" alt="Dashboard Monitoring IoT CE-MEBSA UNDIP" width="777" height="580" loading="lazy" decoding="async" />
+                  <span class="project-shot__hint" data-i18n="previewZoomHint">Klik gambar untuk perbesar ↗</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 07: Jepara Spatial DB -->
+          <article class="archive-card" data-project-cat="data">
+            <div class="project-card__top">
+              <span class="project-card__index">07 / JEPARA GIS</span>
+              <div class="project-card__tags"><span class="badge badge--subtle">GIS · Public Sector</span></div>
+            </div>
+            <div class="archive-card__body archive-card__body--single">
+              <div class="project-card__main">
+                <h2 class="project-card__title" data-i18n="jeparaTitle">Basis Data Spasial Dinas Perikanan Jepara</h2>
+                <p class="project-card__summary" data-i18n="jeparaDesc">Pembangunan basis data spasial Kelautan &amp; Perikanan Kabupaten Jepara di ArcGIS — mulai dari survei lapangan ke pembudidaya ikan hingga pembersihan dan analisis dataset di Excel.</p>
+                <div class="project-card__actions">
+                  <div class="chips"><span class="chip">ArcGIS</span><span class="chip">Spatial Database</span><span class="chip">Data Cleaning</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <div class="container">
+          <div class="footer__inner">
+            <span>© <span id="year">2026</span> Arsyad Grant Saputro · <span data-i18n="footerCrafted">Semarang, Jawa Tengah.</span></span>
+            <span class="footer__clock">Semarang · <b id="clock">--:--</b> WIB</span>
+            <a href="index.html" class="to-top" data-i18n="archiveBack">← Kembali ke Beranda</a>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="modal cert-modal" id="certModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="certModalTitle">
+    <div class="modal__backdrop" id="certModalBackdrop"></div>
+    <div class="modal__dialog cert-modal__dialog">
+      <div class="modal__head">
+        <h2 id="certModalTitle" class="cert-modal__title">Pratinjau Dokumen</h2>
+        <div class="modal__actions">
+          <span id="certModalCounter" class="cert-modal__counter is-hidden" aria-live="polite">01 / 01</span>
+          <div id="certModalNav" class="cert-modal__nav is-hidden" role="group" aria-label="Navigasi galeri">
+            <button type="button" class="cert-modal__nav-btn" id="certModalPrev" aria-label="Gambar sebelumnya">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="cert-modal__nav-btn" id="certModalNext" aria-label="Gambar berikutnya">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+          <a id="certModalDownload" href="#" download class="btn btn--ghost cert-modal__download-btn">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span data-i18n="btnDownloadCert">Unduh Gambar</span>
+          </a>
+          <button type="button" class="modal__close" id="certModalClose" aria-label="Tutup pratinjau">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="cert-modal__body">
+        <img id="certModalImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Pratinjau Dokumen Asli" />
+      </div>
+    </div>
+  </div>
+
+  <script src="js/translations.js?v=202611s" defer></script>
+  <script src="js/main.js?v=202611t" defer></script>
+  <script src="js/motion.js?v=202611t" defer></script>
+</body>
+</html>

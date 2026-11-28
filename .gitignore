@@ -10,3 +10,6 @@ server.js
 PANDUAN_FOTO_DAN_ASET.md
 scratch/
 
+
+node_modules/
+portfolio-next/

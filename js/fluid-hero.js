@@ -273,9 +273,9 @@
         vec3 d = texture2D(uTexture, vUv).rgb;
         float mainDensity = clamp(d.r, 0.0, 1.8);
         float accentDensity = clamp(d.g, 0.0, 1.5);
-        // Sculpt bold, rich sumi-ink & champagne-gold fluid wisps
-        float raw = (mainDensity * 0.95 + accentDensity * 0.72) * uStrength;
-        float alpha = clamp(smoothstep(0.012, 0.88, raw) * 0.96, 0.0, 0.94);
+        // Sculpt subtle velvety sumi-ink & champagne-gold fluid wisps with crisp text contrast
+        float raw = (mainDensity * 0.92 + accentDensity * 0.70) * uStrength;
+        float alpha = clamp(smoothstep(0.015, 0.90, raw) * 0.88, 0.0, 0.84);
         float mixRatio = clamp(accentDensity / (mainDensity + accentDensity + 0.001), 0.0, 0.78);
         vec3 col = mix(uInkPrimary, uInkAccent, mixRatio);
         // Subtle tonal depth in the heart of dense plumes
@@ -488,15 +488,15 @@
       gl.useProgram(displayProg.program);
       gl.uniform1i(displayProg.uniforms.uTexture, dye.read.attach(0));
       if (light) {
-        // Bold velvety sumi-ink black + burnished gold wisps over Alabaster #ecebe7
-        gl.uniform3f(displayProg.uniforms.uInkPrimary, 0.05, 0.05, 0.06);
-        gl.uniform3f(displayProg.uniforms.uInkAccent, 0.68, 0.50, 0.17);
-        gl.uniform1f(displayProg.uniforms.uStrength, 0.94);
-      } else {
-        // Luminous champagne-gold + pearl-white smoke plumes over Obsidian #0c0c0e
-        gl.uniform3f(displayProg.uniforms.uInkPrimary, 0.92, 0.90, 0.85);
-        gl.uniform3f(displayProg.uniforms.uInkAccent, 0.88, 0.71, 0.36);
+        // Velvety sumi-ink charcoal + burnished gold wisps over Alabaster #ecebe7
+        gl.uniform3f(displayProg.uniforms.uInkPrimary, 0.06, 0.06, 0.07);
+        gl.uniform3f(displayProg.uniforms.uInkAccent, 0.66, 0.48, 0.16);
         gl.uniform1f(displayProg.uniforms.uStrength, 0.78);
+      } else {
+        // Deep smoky slate-charcoal + warm burnished gold plumes over Obsidian #0c0c0e
+        gl.uniform3f(displayProg.uniforms.uInkPrimary, 0.38, 0.36, 0.32);
+        gl.uniform3f(displayProg.uniforms.uInkAccent, 0.80, 0.62, 0.26);
+        gl.uniform1f(displayProg.uniforms.uStrength, 0.64);
       }
       blit(null);
     }
@@ -575,8 +575,8 @@
             ? "168, 126, 46"
             : "17, 17, 19"
           : b.isAccent
-            ? "212, 175, 99"
-            : "240, 238, 232";
+            ? "204, 158, 66"
+            : "120, 116, 108";
         grad.addColorStop(0, `rgba(${rgb}, ${b.alpha.toFixed(3)})`);
         grad.addColorStop(1, `rgba(${rgb}, 0)`);
         ctx.fillStyle = grad;
