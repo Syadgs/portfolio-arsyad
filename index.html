@@ -32,6 +32,13 @@
         if (localStorage.getItem("portfolio_reduce_motion") === "true") {
           document.documentElement.classList.add("reduce-motion");
         }
+        if (
+          sessionStorage.getItem("portfolio_welcome_seen") === "1" ||
+          localStorage.getItem("portfolio_reduce_motion") === "true" ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          document.documentElement.classList.add("intro-done");
+        }
       } catch (e) {}
     })();
   </script>
@@ -45,7 +52,7 @@
   <link rel="preload" as="image" href="assets/images/profile.png?v=hd2" fetchpriority="high" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=202611ac" />
+  <link rel="stylesheet" href="css/style.css?v=202611ad" />
 
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
@@ -69,6 +76,31 @@
   </script>
 </head>
 <body>
+  <!-- First-Visit Editorial Welcome Intro Curtain -->
+  <div class="welcome-intro" id="welcomeIntro" role="status" aria-live="polite" aria-label="Selamat datang di portofolio Arsyad Grant Saputro">
+    <div class="welcome-intro__top">
+      <div class="welcome-intro__brand">
+        <span class="welcome-intro__monogram">AG</span>
+        <span>Arsyad Grant Saputro</span>
+      </div>
+      <span class="welcome-intro__meta">Semarang · 2026</span>
+    </div>
+
+    <div class="welcome-intro__center">
+      <div class="welcome-intro__stage">
+        <span class="welcome-intro__word" id="welcomeWord">Selamat datang.</span>
+      </div>
+      <div class="welcome-intro__line" aria-hidden="true">
+        <span id="welcomeBar"></span>
+      </div>
+    </div>
+
+    <div class="welcome-intro__bottom">
+      <span class="welcome-intro__hint">Klik atau tekan Esc</span>
+      <span class="welcome-intro__pct" id="welcomePct">00%</span>
+    </div>
+  </div>
+
   <a href="#main-content" class="skip-link" data-i18n="skipToMain">Lewati ke konten utama</a>
   <!-- Reading Progress Bar -->
   <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
@@ -1398,7 +1430,7 @@
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
   <!-- Main Application Logic -->
-  <script src="js/main.js?v=202611ab" defer></script>
+  <script src="js/main.js?v=202611ad" defer></script>
   <!-- Full-Bleed Hero Fluid Ink Engine -->
   <script src="js/fluid-hero.js?v=202611r" defer></script>
   <!-- Kinetic Scroll, Split-Stage & Editorial Method Ledger -->

@@ -7,6 +7,93 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
   /* ==========================================================================
+     0. FIRST-VISIT EDITORIAL WELCOME INTRO CURTAIN
+     ========================================================================== */
+  const welcomeEl = $("#welcomeIntro");
+  if (welcomeEl && !document.documentElement.classList.contains("intro-done")) {
+    try {
+      sessionStorage.setItem("portfolio_welcome_seen", "1");
+    } catch {}
+
+    const wordEl = $("#welcomeWord");
+    const barEl = $("#welcomeBar");
+    const pctEl = $("#welcomePct");
+    const GREETINGS = [
+      { text: "Selamat datang.", brand: false },
+      { text: "Welcome.", brand: false },
+      { text: "Arsyad Grant.", brand: true },
+    ];
+
+    let stepIdx = 0;
+    let dismissed = false;
+    let rafId = 0;
+    let swapTimer = null;
+    let doneTimer = null;
+
+    const swapWord = (nextIdx) => {
+      if (!wordEl || nextIdx === stepIdx || !GREETINGS[nextIdx]) return;
+      stepIdx = nextIdx;
+      const item = GREETINGS[nextIdx];
+      wordEl.classList.add("is-swapping");
+      if (swapTimer) clearTimeout(swapTimer);
+      swapTimer = setTimeout(() => {
+        wordEl.textContent = item.text;
+        wordEl.classList.toggle("is-brand", item.brand);
+        wordEl.classList.remove("is-swapping");
+        wordEl.classList.add("is-entering");
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => wordEl.classList.remove("is-entering"));
+        });
+      }, 140);
+    };
+
+    const dismissWelcome = () => {
+      if (dismissed) return;
+      dismissed = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      if (swapTimer) clearTimeout(swapTimer);
+      if (doneTimer) clearTimeout(doneTimer);
+      window.removeEventListener("keydown", onWelcomeKey);
+      welcomeEl.classList.add("is-leaving");
+      setTimeout(() => {
+        document.documentElement.classList.add("intro-done");
+        welcomeEl.remove();
+      }, 560);
+    };
+
+    const onWelcomeKey = (e) => {
+      if (e.key === "Escape") dismissWelcome();
+    };
+
+    welcomeEl.addEventListener("click", dismissWelcome);
+    window.addEventListener("keydown", onWelcomeKey);
+
+    const start = performance.now();
+    const duration = 1150;
+
+    const tickWelcome = (now) => {
+      if (dismissed) return;
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const pct = Math.round(eased * 100);
+
+      if (barEl) barEl.style.transform = `scaleX(${eased.toFixed(4)})`;
+      if (pctEl) pctEl.textContent = `${String(pct).padStart(2, "0")}%`;
+
+      if (t >= 0.68 && stepIdx < 2) swapWord(2);
+      else if (t >= 0.34 && stepIdx < 1) swapWord(1);
+
+      if (t < 1) {
+        rafId = requestAnimationFrame(tickWelcome);
+      } else {
+        doneTimer = setTimeout(dismissWelcome, 200);
+      }
+    };
+
+    rafId = requestAnimationFrame(tickWelcome);
+  }
+
+  /* ==========================================================================
      1. BILINGUAL LANGUAGE SWITCHER (ID & EN)
      ========================================================================== */
   let currentLang = localStorage.getItem("portfolio_lang") || "id";
