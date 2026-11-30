@@ -24,9 +24,9 @@
   --orange-text: #0c0c0e;
   --emerald: #34d399;
 
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
-  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
 
   --container: min(94vw, 1520px);
   --radius-lg: 12px;
@@ -63,7 +63,9 @@ html[data-theme="light"] {
 }
 
 /* ---------- 2. Reset & Base ---------- */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+}
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-h) + 20px);

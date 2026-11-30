@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../styles/portfolio.css";
+@import "../styles/awwwards.css";
+
+@custom-variant dark (&:where(:not([data-theme="light"]), :not([data-theme="light"]) *));
+
+/* Map Portfolio Obsidian/Gold & Alabaster/Sumi-Ink tokens into shadcn/ui CSS variables */
+:root {
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: var(--bg-surface);
+  --card-foreground: var(--fg);
+  --popover: var(--bg-surface);
+  --popover-foreground: var(--fg);
+  --primary: var(--accent);
+  --primary-foreground: var(--orange-text);
+  --secondary: var(--bg-inset);
+  --secondary-foreground: var(--fg);
+  --muted-ui: var(--bg-surface-hover);
+  --muted-foreground: var(--muted);
+  --accent-ui: var(--bg-surface-hover);
+  --accent-foreground: var(--fg);
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--accent);
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted-ui);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent-ui);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", monospace;
+}
+
+/* Harmonize Radix Dialog / Sheet overlays with editorial aesthetic */
+[data-radix-dialog-overlay] {
+  backdrop-filter: blur(8px);
+}

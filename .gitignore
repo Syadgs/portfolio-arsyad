@@ -1,15 +1,39 @@
-# OS & Editor files
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
 .DS_Store
-Thumbs.db
-.vscode/
-.idea/
+*.pem
 
-# Local helper scripts (not needed in production)
-buka_website.bat
-server.js
-PANDUAN_FOTO_DAN_ASET.md
-scratch/
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
 
+# env files
+.env*
 
-node_modules/
-portfolio-next/
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
